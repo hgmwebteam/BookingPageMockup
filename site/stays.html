@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stays | The Preserve Sporting Club &amp; Resort</title>
+  <meta name="description" content="Tiny homes, lodge suites, townhomes and private estates at The Preserve Sporting Club &amp; Resort in Richmond, Rhode Island.">
+  <meta name="theme-color" content="#5c1910">
+  <link rel="icon" href="assets/img/crest.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://assets.guesty.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&amp;family=Cinzel:wght@400..600&amp;family=Jost:wght@400..600&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="stays-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <p class="proto-note">Design prototype. Rates and availability are illustrative. Photos and home details come from the live booking site.</p>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="The Preserve, home">
+        <img class="brand-crest" src="assets/img/crest.webp" alt="" width="93" height="140">
+        <img class="brand-word" src="assets/img/wordmark-dark.png" alt="The Preserve" width="664" height="114">
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="stays.html" aria-current="page">Stays</a>
+        <a href="experiences.html">Experiences</a>
+        <a href="index.html#estate">The estate</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+18555938473" aria-label="Call reservations, 855 593 8473"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>855.593.8473</span></a>
+        <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="Dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <img class="hero-media" id="page-hero-img" alt="Aerial view of The Preserve's equestrian center inside miles of forest at sunrise"
+           src="https://assets.guesty.com/image/upload/c_limit,w_2000,q_auto,f_auto/v1794940463/production/5b8550ddc3aa49004448b06d/epvi9xrqpegofz5weuku.jpg"
+           srcset="https://assets.guesty.com/image/upload/c_limit,w_1200,q_auto,f_auto/v1794940463/production/5b8550ddc3aa49004448b06d/epvi9xrqpegofz5weuku.jpg 1200w, https://assets.guesty.com/image/upload/c_limit,w_2000,q_auto,f_auto/v1794940463/production/5b8550ddc3aa49004448b06d/epvi9xrqpegofz5weuku.jpg 2000w, https://assets.guesty.com/image/upload/c_limit,w_2000,q_auto,f_auto/v1794940463/production/5b8550ddc3aa49004448b06d/epvi9xrqpegofz5weuku.jpg 2000w"
+           sizes="100vw" fetchpriority="high" width="2000" height="1125">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <img class="hero-lockup" src="assets/img/crest-light.webp" alt="The Preserve" width="405" height="240">
+          <p class="kicker">The finest sporting club in America</p>
+          <h1 class="hero-title" id="page-title">All stays</h1>
+          <p class="hero-intro" id="page-intro"></p>
+        </div>
+        <form class="search stays-bar" id="stays-form" role="search" aria-label="Search stays">
+          <button type="button" class="field-btn" id="bar-dates" aria-haspopup="dialog" aria-expanded="false">
+            <svg class="icon" aria-hidden="true"><use href="#i-calendar-blank"/></svg>
+            <span class="field-text"><span class="label">Dates</span><span class="value is-empty">Add dates</span></span>
+          </button>
+          <button type="button" class="field-btn" id="bar-guests" aria-haspopup="dialog" aria-expanded="false">
+            <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>
+            <span class="field-text"><span class="label">Guests</span><span class="value">2 adults</span></span>
+          </button>
+          <button type="submit" class="btn"><span id="bar-go">View stays</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        </form>
+        <div class="hero-press">
+          <p class="label">As featured in</p>
+          <div class="press-logos">
+            <img src="assets/img/forbes-travel-guide.svg" alt="Forbes Travel Guide">
+            <img src="assets/img/forbes.svg" alt="Forbes">
+            <img src="assets/img/haute-living.webp" alt="Haute Living">
+            <img src="assets/img/justluxe.webp" alt="JustLuxe">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section incl" aria-labelledby="incl-title">
+      <div class="wrap">
+        <div class="incl-head" data-reveal>
+          <h2 id="incl-title">Included with every stay</h2>
+          <p>Yours from check-in, whichever home you book.</p>
+        </div>
+        <div id="incl-body" data-reveal></div>
+      </div>
+    </section>
+
+    <div class="wrap" id="stays-results">
+      <div class="collections" id="collections" role="group" aria-label="Filter by collection"></div>
+      <div class="results-summary">
+        <p class="results-text"><span id="results-count" aria-live="polite"></span><span>Prices include fees. Taxes are added at checkout.</span></p>
+        <button type="button" class="sort-btn" id="bar-sort" aria-haspopup="dialog" aria-expanded="false"><span class="label">Sort</span><span id="sort-value">Recommended</span><svg class="icon" aria-hidden="true"><use href="#i-caret-down"/></svg></button>
+      </div>
+      <div id="results"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <img class="brand-crest" src="assets/img/crest.webp" alt="" width="93" height="140">
+      <div class="footer-copy">
+        <strong>The Preserve Sporting Club &amp; Resort</strong>
+        <span>1 Preserve Blvd, Richmond, RI 02898</span>
+        <span>Booking direct with The Preserve.</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://www.thepreserveri.com/">Resort website</a>
+        <a href="tel:+18555938473">855.593.8473</a>
+        <a href="https://book.thepreserveri.com/privacy">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/icons.js"></script>
+  <script src="data/stays.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/results.js"></script>
+</body>
+</html>
