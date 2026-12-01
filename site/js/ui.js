@@ -37,7 +37,16 @@
   function initHeader(heroEl, bar) {
     const header = $('.site-header');
     if (!header || !heroEl) return;
-    header.setAttribute('data-overlay', '');
+    // a page opened on a link past the hero (a reel card, "The estate") starts with a solid header, not a clear one
+    let target = null;
+    try { target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* a malformed hash just means no target */ }
+    const deep = !!(target && !heroEl.contains(target));
+    header.toggleAttribute('data-overlay', !deep);
+    // while the page loads (and the browser jumps to a link or restores a scroll) the header takes its state at once;
+    // a fade then would leave it see-through over the content for a moment. From then on, every change eases.
+    header.classList.add('is-settling');
+    const settle = () => requestAnimationFrame(() => requestAnimationFrame(() => header.classList.remove('is-settling')));
+    if (document.readyState === 'complete') settle(); else addEventListener('load', settle, { once: true });
     // a full hero fills the screen below whatever sits above it (the prototype note, which wraps on phones)
     if (heroEl.classList.contains('hero')) {
       const fit = () => heroEl.style.setProperty('--hero-top', heroEl.getBoundingClientRect().top + scrollY + 'px');
@@ -47,8 +56,11 @@
     // the header turns to glass as the hero's first line nears it, so nothing ever scrolls behind bare nav text;
     // a search bar in the hero then docks a compact copy into it the moment that bar starts under it
     const h = header.offsetHeight;
-    const under = (el, edge, fn) => new IntersectionObserver(([e]) => fn(e.boundingClientRect.top < edge), { rootMargin: `-${edge}px 0px 0px 0px`, threshold: 1 }).observe(el);
-    under($('.hero-copy, .xp-hero-inner', heroEl).firstElementChild, h + 32, (past) => header.toggleAttribute('data-overlay', !past));
+    const under = (el, edge, fn) => new IntersectionObserver((es) => fn(es[es.length - 1].boundingClientRect.top < edge), { rootMargin: `-${edge}px 0px 0px 0px`, threshold: 1 }).observe(el); // the newest entry only: a batch (a jump on load, a fast flick) can lead with stale ones
+    under($('.hero-copy, .xp-hero-inner', heroEl).firstElementChild, h + 32, (past) => {
+      if (!past && deep && header.classList.contains('is-settling')) return; // a reading from before the jump to the link: ignore it
+      header.toggleAttribute('data-overlay', !past);
+    });
     if (bar) under(bar, h + 8, (past) => header.classList.toggle('is-docked', past));
   }
   const revealer = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {

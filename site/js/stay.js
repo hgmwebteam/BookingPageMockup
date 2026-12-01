@@ -71,6 +71,12 @@
   main.innerHTML = `
   <div class="wrap stay-top">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="stays.html">All stays</a>${icon('caret-right')}<a href="stays.html?c=${c.key}">${esc(c.name)}</a></nav>
+  </div>
+
+  <div class="wrap">
+    <section class="gallery" data-n="${G.length}" aria-label="Photos of ${esc(unit)}">
+      ${G.map((p, i) => `<button type="button" class="g-tile" data-photo="${i}" aria-label="Open photo ${i + 1} of ${P.length}"><img src="${i ? B.photo(p, 720, 560) : B.photo(p, 1400, 1100)}" alt="${i === 0 ? esc(stay.name) : ''}" width="${i ? 720 : 1400}" height="${i ? 560 : 1100}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}></button>`).join('')}
+    </section>
     <div class="stay-title">
       <div>
         <p class="card-kicker">${esc(c.name)}</p>
@@ -79,12 +85,6 @@
       </div>
       ${P.length > 1 ? `<button type="button" class="btn btn-ghost btn-sm g-all" data-photo="0">${icon('grid-four')}Show all ${P.length} photos</button>` : ''}
     </div>
-  </div>
-
-  <div class="wrap">
-    <section class="gallery" data-n="${G.length}" aria-label="Photos of ${esc(unit)}">
-      ${G.map((p, i) => `<button type="button" class="g-tile" data-photo="${i}" aria-label="Open photo ${i + 1} of ${P.length}"><img src="${i ? B.photo(p, 720, 560) : B.photo(p, 1400, 1100)}" alt="${i === 0 ? esc(stay.name) : ''}" width="${i ? 720 : 1400}" height="${i ? 560 : 1100}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}></button>`).join('')}
-    </section>
   </div>
 
   <div class="wrap stay-body">

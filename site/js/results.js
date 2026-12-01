@@ -42,7 +42,9 @@
   });
   {
     const header = $('.site-header'), edge = header.offsetHeight + colDock.offsetHeight;
-    new IntersectionObserver(([e]) => header.classList.toggle('has-cols', !e.isIntersecting && e.boundingClientRect.top < edge), { rootMargin: `-${edge}px 0px 0px 0px` }).observe($('#collections'));
+    // the watched area runs from under the header to far below the screen, so "not in it" always means "scrolled above",
+    // even after a jump that skips straight over the tiles (Home/End keys, a restored scroll); the newest entry is the truth
+    new IntersectionObserver((es) => header.classList.toggle('has-cols', !es[es.length - 1].isIntersecting), { rootMargin: `-${edge}px 0px 100000px 0px` }).observe($('#collections'));
   }
   // the hero search shows its results: they sit a screen below
   $$('#stays-form, #dock-form').forEach((f) => f.addEventListener('submit', (e) => { e.preventDefault(); $('#stays-results').scrollIntoView({ behavior: U.reduceMotion() ? 'auto' : 'smooth' }); }));

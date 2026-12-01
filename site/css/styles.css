@@ -171,6 +171,7 @@ p { margin: 0; }
 /* transparent over the hero, solid once the hero leaves */
 /* the colour transition lives on the base rule so it eases both ways */
 .site-header[data-overlay] { background: transparent; border-color: transparent; }
+.site-header.is-settling, .site-header.is-settling * { transition: none !important; } /* page load only: see initHeader */
 .site-header :is(.primary-nav a, .header-phone, .header-email, .theme-btn, .menu-btn) { transition: color 400ms ease, background-color 160ms ease; }
 .site-header[data-overlay] :is(.primary-nav a, .header-phone, .header-email, .theme-btn, .menu-btn) { color: #fbfaf8; }
 @media (hover: hover) and (pointer: fine) { .site-header[data-overlay] :is(.header-phone, .header-email, .theme-btn, .menu-btn):hover { background: rgb(255 255 255 / 0.12); } }
@@ -919,7 +920,7 @@ nav.sort-list .icon { opacity: 1; }
 .crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 16px; color: var(--muted); }
 .crumbs a { color: var(--muted); }
 .crumbs .icon { width: 14px; height: 14px; }
-.stay-title { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; margin: 20px 0 28px; }
+.stay-title { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; margin-top: 32px; } /* under the photos, as the listing reads */
 .stay-title h1 { font-size: clamp(36px, 4.4vw, 64px); line-height: 1.04; margin-top: 6px; }
 .facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 16px; color: var(--text); font-size: 18px; }
 .facts span { display: inline-flex; align-items: center; gap: 8px; }
@@ -927,7 +928,7 @@ nav.sort-list .icon { opacity: 1; }
 @media (max-width: 767px) { .stay-title { grid-template-columns: 1fr; } }
 
 /* gallery: one large photo and three stacked beside it; any photo, or the button, opens the lightbox */
-.gallery { position: relative; display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: repeat(3, clamp(110px, 14.5vw, 196px)); gap: 8px; margin-top: 8px; overflow: hidden; border-radius: var(--r); }
+.gallery { position: relative; display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: repeat(3, clamp(110px, 14.5vw, 196px)); gap: 8px; margin-top: 20px; overflow: hidden; border-radius: var(--r); }
 .gallery[data-n="3"] { grid-template-rows: repeat(2, clamp(166px, 22vw, 296px)); }
 .gallery[data-n="2"] { grid-template-columns: 1fr 1fr; grid-template-rows: clamp(320px, 42vw, 548px); }
 .gallery[data-n="1"] { grid-template-columns: 1fr; grid-template-rows: clamp(320px, 42vw, 548px); }
