@@ -252,15 +252,15 @@ p { margin: 0; }
   .dock .btn { display: none; }
   .site-header.is-docked .brand { opacity: 0; pointer-events: none; }
 }
+/* phones: the docked bar sits at the foot of the screen, under the thumb, so the header keeps its mark and contact icons */
 @media (max-width: 639px) {
   .header-inner { gap: 12px; }
-  .dock { height: 44px; padding: 2px; }
-  .dock .field-btn { padding: 0 14px; }
-  .dock .field-btn :is(.label, .icon) { display: none; } /* the values alone say dates and guests; every pixel goes to them */
+  .site-header.is-docked .brand { opacity: 1; pointer-events: auto; }
+  .dock { position: fixed; top: auto; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: var(--z-bar);
+    height: 60px; padding: 3px; box-shadow: 0 2px 6px rgb(0 0 0 / 0.2), 0 18px 40px -12px rgb(0 0 0 / 0.55); }
+  .dock .field-btn { padding: 0 16px; }
   .dock .field-btn .value { font-size: 16px; }
-  /* the call and email buttons are also in the menu, so they fold away to give the bar room; they narrow rather than vanish */
-  .site-header :is(.header-phone, .header-email) { overflow: hidden; transition: color 400ms ease, width 420ms var(--ease-out), opacity 300ms ease 120ms, visibility 0s; }
-  .site-header.is-docked :is(.header-phone, .header-email) { width: 0; opacity: 0; visibility: hidden; transition: color 400ms ease, width 420ms var(--ease-out), opacity 200ms ease, visibility 0s linear 420ms; }
+  .stays-page { padding-bottom: calc(84px + env(safe-area-inset-bottom)); } /* the footer clears the bar */
 }
 @media (prefers-reduced-motion: reduce) {
   .primary-nav, .dock { transform: none !important; filter: none !important; }
@@ -302,7 +302,17 @@ p { margin: 0; }
 .hero-press .label { color: rgb(251 250 248 / 0.55); font-size: 11px; letter-spacing: 0.22em; }
 .press-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px clamp(28px, 4vw, 56px); }
 .press-logos img { height: 24px; width: auto; filter: brightness(0) invert(1) drop-shadow(0 1px 8px rgb(0 0 0 / 0.35)); opacity: 0.5; } /* quiet: a credential, not a headline */
+/* the second set is a copy for the phone marquee; elsewhere the logos sit in one centred row */
+.press-set { display: contents; }
+.press-set[aria-hidden] { display: none; }
 @media (max-width: 639px) { .press-logos { gap: 14px 28px; } .press-logos img { height: 19px; } }
+/* phones: one line of logos drifting left to right, fading at the edges, instead of a stack */
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .press-logos { justify-self: stretch; flex-wrap: nowrap; justify-content: flex-start; gap: 0; overflow: hidden;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+  .press-set, .press-set[aria-hidden] { display: flex; flex: none; align-items: center; gap: 36px; padding-right: 36px; animation: press-drift 26s linear infinite; }
+}
+@keyframes press-drift { from { transform: translateX(-100%); } to { transform: none; } }
 /* short laptop screens: a smaller crest and tighter rhythm keep the press line inside the first screen */
 @media (max-height: 820px) and (min-width: 640px) {
   .hero { --hero-fade: 96px; }
@@ -957,6 +967,16 @@ nav.sort-list .icon { opacity: 1; }
 .room .icon { width: 30px; height: 30px; color: var(--muted); }
 .room strong { font-family: var(--font-display); font-weight: 400; font-size: 15px; letter-spacing: 0.08em; color: var(--ink); }
 .room span { font-size: 17px; }
+
+/* guest reviews on a stay: the home-page voices, set as quiet cards */
+.stay-reviews { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.stay-reviews figure { margin: 0; height: 100%; border: 1px solid var(--rule); border-radius: var(--r); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.stay-reviews blockquote { margin: 0; flex: 1; }
+.stay-reviews blockquote p { font-style: italic; font-size: 19px; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+.stay-reviews blockquote p::before { content: "\201C"; }
+.stay-reviews blockquote p::after { content: "\201D"; }
+.stay-reviews figcaption { display: grid; gap: 2px; }
+.stay-reviews .voice-name { overflow-wrap: anywhere; }
 
 .amenity-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; align-items: start; }
 .amenity-col { display: grid; gap: 28px; } /* each column stacks on its own, so a short group never waits on a tall neighbour */

@@ -58,6 +58,17 @@
   const amenityList = (items) => `<ul>${items.map((a) => `<li>${icon(ICON[a] || 'check')}${esc(LABEL[a] || a)}</li>`).join('')}</ul>`;
   const bedrooms = (stay.spaces || []).filter((s) => (s.type === 'BEDROOM' || s.type === 'SHARED_SPACE') && s.beds.length);
 
+  // verbatim 5-star Tripadvisor reviews featured on thepreserveri.com and bio.thepreserveri.com (Dec 1, 2026).
+  // A review that names a home shows only on that home's page, and leads it; the rest show on every page.
+  const REVIEWS = [
+    ['gracefulchase2', 'May 2026', 'We stayed in a Low Country Tiny home which was absolutely adorable and the fit and finish was impeccable. We had our own fireplace and covered veranda and plenty of space inside.', 'ri-cc-country'],
+    ['Vacation53320654538', 'November 2026', 'The property is beautiful, the accommodations were fantastic, and the entire experience felt special from start to finish.'],
+    ['anthonythomasiii', 'December 2025', 'The accommodations were truly luxurious with everything from the Matouk linens to the Molton Brown bathroom products.'],
+    ['str8tth', 'February 2026', 'Dinner at Double Barrel was top notch and our accommodations were perfect.'],
+    ['David W', 'September 2026', 'Great place. Staff couldn’t be better amazing Grounds.'],
+  ];
+  const reviews = REVIEWS.filter((r) => !r[3] || r[3] === stay.slug);
+
   // drive times drawn on southern New England (data/region-map.js); each route bows gently off the straight line
   const M = window.REGION_MAP;
   const DRIVES = [['providence', 'Providence', '30 min'], ['newport', 'Newport', '35 min'], ['boston', 'Boston', '1 hr 30 min'], ['nyc', 'Midtown NYC', '2 hr 45 min']];
@@ -101,6 +112,9 @@
         <div class="amenities"><div class="amenity-groups">${[0, 1].map((col) => `<div class="amenity-col">${groups.slice(0, 3).map(([g, items], i) => i % 2 !== col ? '' : `<div class="amenity-group" style="order:${i}"><h3>${g}</h3>${amenityList(items)}</div>`).join('')}</div>`).join('')}</div></div>
         ${groups.length > 3 ? `<button type="button" class="btn btn-ghost amenities-toggle" data-open="amenities" aria-haspopup="dialog">Show all ${amenityCount} amenities</button>` : ''}</section>` : ''}
 
+      ${bedrooms.length ? `<section aria-labelledby="h-sleep"><h2 id="h-sleep">Where you'll sleep</h2>
+        <div class="rooms">${bedrooms.map((r) => `<div class="room">${icon('bed')}<strong>${esc(r.type === 'SHARED_SPACE' ? 'Living area' : r.name)}</strong><span>${r.beds.map(B.bedLabel).join(', ')}</span></div>`).join('')}</div></section>` : ''}
+
       <section class="stay-x" aria-labelledby="h-reel">
         <h2 id="h-reel">Reserve during your stay</h2>
         <p class="sx-lede">Add any of these to your stay. Our concierge confirms times and pricing.</p>
@@ -111,10 +125,15 @@
         <p class="sx-call">Rather talk it through? <a class="link" href="tel:+18555938473">Call our concierge</a></p>
       </section>
 
-      ${bedrooms.length ? `<section aria-labelledby="h-sleep"><h2 id="h-sleep">Where you'll sleep</h2>
-        <div class="rooms">${bedrooms.map((r) => `<div class="room">${icon('bed')}<strong>${esc(r.type === 'SHARED_SPACE' ? 'Living area' : r.name)}</strong><span>${r.beds.map(B.bedLabel).join(', ')}</span></div>`).join('')}</div></section>` : ''}
-
       <section id="availability" aria-labelledby="h-cal"><h2 id="h-cal">Choose your dates</h2><div class="inline-cal luxe" id="inline-cal"></div></section>
+
+      <section aria-labelledby="h-reviews"><h2 id="h-reviews">What guests say</h2>
+        <ul class="stay-reviews">${reviews.map(([name, when, quote]) => `<li><figure>
+          <span class="voice-rate" role="img" aria-label="Rated 5 out of 5">${icon('star-fill').repeat(5)}</span>
+          <blockquote><p>${esc(quote)}</p></blockquote>
+          <figcaption><span class="voice-name">${esc(name)}</span><span class="voice-src">Tripadvisor, ${when}</span></figcaption></figure></li>`).join('')}</ul>
+        <p class="sx-call">From the Tripadvisor reviews The Preserve features on its own site.</p>
+      </section>
 
       <section aria-labelledby="h-where" class="where"><h2 id="h-where">Where you'll be</h2>
         <p>1 Preserve Blvd, Richmond, Rhode Island 02898. A private, gated estate bordered by the Carolina Management Area.</p>

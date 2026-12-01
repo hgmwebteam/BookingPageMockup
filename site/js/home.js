@@ -101,5 +101,6 @@
   new IntersectionObserver(([en]) => voices.classList.toggle('is-away', !en.isIntersecting), { threshold: 0.3 }).observe(voices);
 
   U.initHeader($('.hero'));
+  if (!U.reduceMotion()) $('.hero-media').play().catch(() => {}); // the brand film, as on Stays and Experiences; the still stays for reduced motion
   U.reveal();
 })();

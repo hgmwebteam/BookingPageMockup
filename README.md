@@ -19,7 +19,7 @@ Open `site/index.html` in a browser (needs internet for fonts and Guesty photos)
 - Included activities and the add-on lists (nominal fee, premium) come from the client (Nov 2026).
 
 - Experience details on `experiences.html` come from thepreserveri.com (Nov 2026). Prices are left out on purpose. Confirm hours, ages and booking lines with the resort.
-- Guest reviews on the home page are verbatim: three from Tripadvisor (from the set the resort features on bio.thepreserveri.com) and three from Trip.com. Get the client to approve them before launch.
+- Guest reviews on the home page are verbatim: three from Tripadvisor (from the set the resort features on bio.thepreserveri.com) and three from Trip.com. Each stay page shows the Tripadvisor reviews featured on thepreserveri.com and bio.thepreserveri.com (`REVIEWS` in `js/stay.js`); a review that names a home appears only on that home's page. Get the client to approve them before launch.
 - The brand film (`assets/video/hero.mp4`, used in the Stays and Experiences heroes) is the 1920x1080 version from thepreserveri.com, audio removed. The indoor range and equestrian stills are frames from it; the pheasant hunting still is the resort's own photo from the listings, cropped to leave out its caption.
 - Red is reserved for primary buttons; every other accent is brand gold (#F5D27E on dark, #957100 on light) via `--accent`.
 

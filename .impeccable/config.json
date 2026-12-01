@@ -119,6 +119,51 @@
         ],
         "createdAt": "2026-12-01T13:43:27.857Z",
         "reason": "Claude: flagged text is the footer brand name in Trajan Pro 3, an all-caps display face (short uppercase label exception); same footer and same ignore as index/stay/stays.html"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-01T14:24:33.942Z",
+        "reason": "user confirmed: asked for the mobile press logos to rotate left to right instead of stacking (2026-12-01); phones only, off under prefers-reduced-motion"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "site/checkout.html"
+        ],
+        "createdAt": "2026-12-01T14:24:33.958Z",
+        "reason": "Claude: false positive, page has no marquee markup; flagged only because it loads the shared styles.css holding the index.html press-logo keyframes"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "site/stays.html"
+        ],
+        "createdAt": "2026-12-01T14:24:33.972Z",
+        "reason": "Claude: false positive, page has no marquee markup; flagged only because it loads the shared styles.css holding the index.html press-logo keyframes"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "site/experiences.html"
+        ],
+        "createdAt": "2026-12-01T14:24:33.987Z",
+        "reason": "Claude: false positive, page has no marquee markup; flagged only because it loads the shared styles.css holding the index.html press-logo keyframes"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "site/stay.html"
+        ],
+        "createdAt": "2026-12-01T14:24:34.000Z",
+        "reason": "Claude: false positive, page has no marquee markup; flagged only because it loads the shared styles.css holding the index.html press-logo keyframes"
       }
     ]
   }
