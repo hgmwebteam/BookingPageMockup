@@ -31,27 +31,43 @@
   const core = lines.filter((l, i) => !(i === 0 && /nestled within/i.test(l)) && !/^(experience|enjoy) the preserve/i.test(l));
   const about = (core.length ? core : lines).map((l) => (/[.!?]$/.test(l) ? l : l + '.')).join(' ');
 
+  // the resort-facing groups lead, so they show before "Show all"
   const AMENITY_GROUPS = [
-    ['Comfort', ['Wireless Internet', 'Air conditioning', 'Heating', 'Ceiling fan', 'TV', 'Cable TV', 'Bed linens', 'Extra pillows and blankets', 'Hangers', 'Clothing storage', 'Iron', 'Hair dryer']],
-    ['Kitchen and dining', ['Kitchen', 'Refrigerator', 'Freezer', 'Oven', 'Stove', 'Microwave', 'Dishwasher', 'Coffee maker', 'Coffee', 'Toaster', 'Blender', 'Ice maker', 'Cookware', 'Baking sheet', 'Dishes and silverware', 'Dining table', 'Wine glasses']],
-    ['Bath and laundry', ['Bathtub', 'Shampoo', 'Conditioner', 'Body soap', 'Shower gel', 'Towels provided', 'Hot water', 'Washer', 'Dryer', 'Washer in common space', 'Dryer in common space', 'Shower chair', 'Cleaning products']],
     ['Outdoors and wellness', ['Patio or balcony', 'Hot tub', 'Sauna', 'Outdoor pool', 'Communal pool', 'Gym', 'Spa', 'Free parking on premises']],
     ['At the resort', ['Resort access', 'Horseback Riding', 'Golf - Optional', 'Fishing', 'Cycling', 'Bicycles available', 'Rock Climbing', 'Water Sports', 'Shopping']],
     ['Families and pets', ['Family/kid friendly', 'Suitable for children (2-12 years)', 'Suitable for infants (under 2 years)', 'Crib', 'Pets allowed']],
+    ['Comfort', ['Wireless Internet', 'Air conditioning', 'Heating', 'Ceiling fan', 'TV', 'Cable TV', 'Bed linens', 'Extra pillows and blankets', 'Hangers', 'Clothing storage', 'Iron', 'Hair dryer']],
+    ['Kitchen and dining', ['Kitchen', 'Refrigerator', 'Freezer', 'Oven', 'Stove', 'Microwave', 'Dishwasher', 'Coffee maker', 'Coffee', 'Toaster', 'Blender', 'Ice maker', 'Cookware', 'Baking sheet', 'Dishes and silverware', 'Dining table', 'Wine glasses']],
+    ['Bath and laundry', ['Bathtub', 'Shampoo', 'Conditioner', 'Body soap', 'Shower gel', 'Towels provided', 'Hot water', 'Washer', 'Dryer', 'Washer in common space', 'Dryer in common space', 'Shower chair', 'Cleaning products']],
     ['Safety', ['Smoke detector', 'Fire extinguisher', 'First aid kit']],
   ];
   const LABEL = { 'Wireless Internet': 'Wi-Fi', 'Golf - Optional': 'Golf (optional)', 'Suitable for children (2-12 years)': 'Suitable for children 2 to 12', 'Suitable for infants (under 2 years)': 'Suitable for infants', 'Family/kid friendly': 'Family friendly', 'Horseback Riding': 'Horseback riding', 'Rock Climbing': 'Rock climbing', 'Water Sports': 'Water sports', 'Free parking on premises': 'Free parking' };
-  const ICON = { 'Wireless Internet': 'wifi-high', 'Air conditioning': 'snowflake', Heating: 'thermometer-hot', TV: 'television-simple', 'Cable TV': 'television-simple', Kitchen: 'cooking-pot', 'Coffee maker': 'coffee', Coffee: 'coffee', 'Wine glasses': 'wine', Bathtub: 'bathtub', 'Hot water': 'shower', 'Hot tub': 'drop', Sauna: 'fire', 'Outdoor pool': 'swimming-pool', 'Communal pool': 'swimming-pool', Gym: 'barbell', Spa: 'sparkle', Washer: 'washing-machine', Dryer: 'washing-machine', 'Pets allowed': 'paw-print', Crib: 'baby', 'Suitable for infants (under 2 years)': 'baby', 'Horseback Riding': 'horse', 'Golf - Optional': 'golf', Fishing: 'fish-simple', Cycling: 'bicycle', 'Bicycles available': 'bicycle', 'Rock Climbing': 'mountains', 'Patio or balcony': 'tree-evergreen', 'Free parking on premises': 'car-profile', 'Resort access': 'house' };
+  // every listed amenity has its own picture (Phosphor Light, in icons.js); the check is only a fallback for one added to the data later
+  const ICON = {
+    'Patio or balcony': 'tree-evergreen', 'Hot tub': 'drop', Sauna: 'fire', 'Outdoor pool': 'swimming-pool', 'Communal pool': 'swimming-pool', Gym: 'barbell', Spa: 'flower-lotus', 'Free parking on premises': 'car-profile',
+    'Resort access': 'house', 'Horseback Riding': 'horse', 'Golf - Optional': 'golf', Fishing: 'fish-simple', Cycling: 'bicycle', 'Bicycles available': 'bicycle', 'Rock Climbing': 'mountains', 'Water Sports': 'boat', Shopping: 'shopping-bag',
+    'Family/kid friendly': 'users-three', 'Suitable for children (2-12 years)': 'puzzle-piece', 'Suitable for infants (under 2 years)': 'baby', Crib: 'baby-carriage', 'Pets allowed': 'paw-print',
+    'Wireless Internet': 'wifi-high', 'Air conditioning': 'snowflake', Heating: 'thermometer-hot', 'Ceiling fan': 'fan', TV: 'television-simple', 'Cable TV': 'television-simple', 'Bed linens': 'bed', 'Extra pillows and blankets': 'feather', Hangers: 'coat-hanger', 'Clothing storage': 'dresser', Iron: 't-shirt', 'Hair dryer': 'hair-dryer',
+    Kitchen: 'chef-hat', Refrigerator: 'thermometer-cold', Freezer: 'snowflake', Oven: 'oven', Stove: 'flame', Microwave: 'timer', Dishwasher: 'sparkle', 'Coffee maker': 'coffee', Coffee: 'coffee-bean', Toaster: 'bread', Blender: 'bowl-food', 'Ice maker': 'cube', Cookware: 'cooking-pot', 'Baking sheet': 'cookie', 'Dishes and silverware': 'fork-knife', 'Dining table': 'chair', 'Wine glasses': 'wine',
+    Bathtub: 'bathtub', Shampoo: 'drop', Conditioner: 'drop-half', 'Body soap': 'hand-soap', 'Shower gel': 'shower', 'Towels provided': 'towel', 'Hot water': 'thermometer-hot', Washer: 'washing-machine', Dryer: 'wind', 'Washer in common space': 'washing-machine', 'Dryer in common space': 'wind', 'Shower chair': 'wheelchair', 'Cleaning products': 'spray-bottle',
+    'Smoke detector': 'cloud-fog', 'Fire extinguisher': 'fire-extinguisher', 'First aid kit': 'first-aid-kit',
+  };
   const has = new Set(stay.amenities || []);
   const groups = AMENITY_GROUPS.map(([g, items]) => [g, items.filter((a) => has.has(a))]).filter(([, items]) => items.length);
   const amenityCount = groups.reduce((n, [, i]) => n + i.length, 0);
-  const HIGHLIGHTS = [['Hot tub', 'Hot tub', 'drop'], ['Sauna', 'Sauna', 'fire'], ['Pets allowed', 'Pets welcome', 'paw-print'], ['Patio or balcony', 'Private outdoor space', 'tree-evergreen'], ['Kitchen', 'Full kitchen', 'cooking-pot'], ['Washer', 'Washer and dryer', 'washing-machine'], ['Communal pool', 'Pool access', 'swimming-pool'], ['Crib', 'Crib on request', 'baby']];
-  const highlights = HIGHLIGHTS.filter(([k]) => has.has(k)).slice(0, 4);
+  const amenityList = (items) => `<ul>${items.map((a) => `<li>${icon(ICON[a] || 'check')}${esc(LABEL[a] || a)}</li>`).join('')}</ul>`;
   const bedrooms = (stay.spaces || []).filter((s) => (s.type === 'BEDROOM' || s.type === 'SHARED_SPACE') && s.beds.length);
+
+  // drive times drawn on southern New England (data/region-map.js); each route bows gently off the straight line
+  const M = window.REGION_MAP;
+  const DRIVES = [['providence', 'Providence', '30 min'], ['newport', 'Newport', '35 min'], ['boston', 'Boston', '1 hr 30 min'], ['nyc', 'Midtown NYC', '2 hr 45 min']];
+  const pt = (k) => [M.pins[k][0] * M.w / 100, M.pins[k][1] * M.h / 100];
+  const route = (k) => { const [ax, ay] = pt('preserve'), [bx, by] = pt(k); return `M${ax} ${ay}Q${(ax + bx) / 2 - (by - ay) * 0.15} ${(ay + by) / 2 + (bx - ax) * 0.15} ${bx} ${by}`; };
+  const pin = (k) => `--x:${M.pins[k][0]}%;--y:${M.pins[k][1]}%`;
 
   /* ---------- page ---------- */
   const P = stay.photos;
-  const G = P.slice(0, P.length >= 5 ? 5 : P.length >= 3 ? 3 : P.length); // the grid shows one large photo and four beside it, fewer for homes with fewer
+  const G = P.slice(0, 4); // the grid shows one large photo and three stacked beside it, fewer for homes with fewer
   main.innerHTML = `
   <div class="wrap stay-top">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="stays.html">All stays</a>${icon('caret-right')}<a href="stays.html?c=${c.key}">${esc(c.name)}</a></nav>
@@ -61,13 +77,13 @@
         <h1>${esc(unit)}</h1>
         <p class="facts"><span>${icon('users')}Sleeps ${stay.sleeps}</span><span>${icon('bed')}${stay.bedrooms} ${stay.bedrooms === 1 ? 'bedroom' : 'bedrooms'}</span><span>${icon('bathtub')}${stay.bathrooms} ${stay.bathrooms === 1 ? 'bath' : 'baths'}</span></p>
       </div>
+      ${P.length > 1 ? `<button type="button" class="btn btn-ghost btn-sm g-all" data-photo="0">${icon('grid-four')}Show all ${P.length} photos</button>` : ''}
     </div>
   </div>
 
   <div class="wrap">
     <section class="gallery" data-n="${G.length}" aria-label="Photos of ${esc(unit)}">
       ${G.map((p, i) => `<button type="button" class="g-tile" data-photo="${i}" aria-label="Open photo ${i + 1} of ${P.length}"><img src="${i ? B.photo(p, 720, 560) : B.photo(p, 1400, 1100)}" alt="${i === 0 ? esc(stay.name) : ''}" width="${i ? 720 : 1400}" height="${i ? 560 : 1100}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}></button>`).join('')}
-      ${P.length > 1 ? `<button type="button" class="btn btn-light btn-sm g-all" data-photo="0">${icon('grid-four')}Show all ${P.length} photos</button>` : ''}
     </section>
   </div>
 
@@ -75,41 +91,48 @@
     <div class="stay-main">
       <section aria-labelledby="h-about"><h2 id="h-about">About the home</h2>
         <p class="about">${esc(about)}</p>
-        ${highlights.length ? `<ul class="highlights">${highlights.map(([, label, ic]) => `<li>${icon(ic)}${label}</li>`).join('')}</ul>` : ''}
+      </section>
+
+      <section id="included" aria-labelledby="h-x"><h2 id="h-x">Included with every stay</h2>
+        ${U.includedShowcase()}
+      </section>
+
+      ${amenityCount ? `<section aria-labelledby="h-amen"><h2 id="h-amen">What this stay offers</h2>
+        <div class="amenities"><div class="amenity-groups">${[0, 1].map((col) => `<div class="amenity-col">${groups.slice(0, 3).map(([g, items], i) => i % 2 !== col ? '' : `<div class="amenity-group" style="order:${i}"><h3>${g}</h3>${amenityList(items)}</div>`).join('')}</div>`).join('')}</div></div>
+        ${groups.length > 3 ? `<button type="button" class="btn btn-ghost amenities-toggle" data-open="amenities" aria-haspopup="dialog">Show all ${amenityCount} amenities</button>` : ''}</section>` : ''}
+
+      <section class="stay-x" aria-labelledby="h-reel">
+        <h2 id="h-reel">Reserve during your stay</h2>
+        <p class="sx-lede">Add any of these to your stay. Our concierge confirms times and pricing.</p>
+        <ul class="xr-list">${U.EXPERIENCES.map(([k, pre, name], i) => `<li class="xr" data-reveal data-reveal-index="${i}">
+          <span class="xr-img"><img src="assets/img/x-${k}.webp" alt="" loading="lazy" width="1080" height="1350"></span>
+          <span class="xr-text"><span class="xr-pre">${esc(pre)}</span><strong class="xr-name">${esc(name)}</strong></span>
+          <button type="button" class="btn btn-ghost btn-sm xr-add" data-addon="${k}" aria-pressed="false" aria-label="Add ${esc(name)} to your stay">${icon('plus')}<span>Add</span></button></li>`).join('')}</ul>
+        <p class="sx-call">Rather talk it through? <a class="link" href="tel:+18555938473">Call our concierge</a></p>
       </section>
 
       ${bedrooms.length ? `<section aria-labelledby="h-sleep"><h2 id="h-sleep">Where you'll sleep</h2>
         <div class="rooms">${bedrooms.map((r) => `<div class="room">${icon('bed')}<strong>${esc(r.type === 'SHARED_SPACE' ? 'Living area' : r.name)}</strong><span>${r.beds.map(B.bedLabel).join(', ')}</span></div>`).join('')}</div></section>` : ''}
 
-      ${amenityCount ? `<section aria-labelledby="h-amen"><h2 id="h-amen">What this home offers</h2>
-        <div class="amenities"${groups.length > 2 ? ' data-collapsed' : ''} id="amenities"><div class="amenity-groups">${groups.map(([g, items]) => `<div class="amenity-group"><h3>${g}</h3><ul>${items.map((a) => `<li>${icon(ICON[a] || 'check')}${esc(LABEL[a] || a)}</li>`).join('')}</ul></div>`).join('')}</div></div>
-        ${groups.length > 2 ? `<button type="button" class="btn btn-ghost amenities-toggle" aria-controls="amenities" aria-expanded="false">Show all ${amenityCount} amenities</button>` : ''}</section>` : ''}
-
       <section id="availability" aria-labelledby="h-cal"><h2 id="h-cal">Choose your dates</h2><div class="inline-cal luxe" id="inline-cal"></div></section>
 
       <section aria-labelledby="h-where" class="where"><h2 id="h-where">Where you'll be</h2>
         <p>1 Preserve Blvd, Richmond, Rhode Island 02898. A private, gated estate bordered by the Carolina Management Area.</p>
-        <div class="drives"><div><strong>30 min</strong><span>Providence</span></div><div><strong>35 min</strong><span>Newport</span></div><div><strong>1 hr 30 min</strong><span>Boston</span></div><div><strong>2 hr 45 min</strong><span>Midtown NYC</span></div></div>
+        <figure class="region-map" data-reveal>
+          <svg viewBox="0 0 ${M.w} ${M.h}" aria-hidden="true" focusable="false">
+            <defs><clipPath id="rm-clip"><path d="${M.land}"/></clipPath></defs>
+            <path class="rm-land" d="${M.land}"/><path class="rm-lines" d="${M.lines}" clip-path="url(#rm-clip)"/>
+            ${DRIVES.map(([k], i) => `<path class="rm-route" pathLength="1" style="--d:${i * 140}ms" d="${route(k)}"/>`).join('')}
+          </svg>
+          <p class="rm-home" style="${pin('preserve')}"><span>The Preserve</span></p>
+          <ul class="rm-pins" aria-label="Drive times from The Preserve">${DRIVES.map(([k, name, time]) => `<li style="${pin(k)}"><strong>${name}</strong><span>${time}</span></li>`).join('')}</ul>
+        </figure>
         <a class="link-arrow" href="https://www.google.com/maps/dir/?api=1&amp;destination=1+Preserve+Blvd+Richmond+RI+02898" target="_blank" rel="noopener">Get directions${icon('arrow-right')}</a>
       </section>
     </div>
 
     <aside class="stay-aside" aria-label="Book this home"><div class="book-card" id="book-card"></div></aside>
   </div>
-
-  <section class="stay-x" id="included" aria-labelledby="h-x">
-    <div class="wrap">
-      <div class="sx-head" data-reveal>
-        <h2 id="h-x">The estate comes with the key</h2>
-        <p>Your stay opens the gates to 3,500 private acres. Wander the trails, swim, train, and let our concierge arrange everything else.</p>
-      </div>
-      <p class="label sx-label">Included with every stay</p>
-      <div class="incl-body">${U.includedHtml()}</div>
-      <div class="reel-head sx-reel-head"><p class="label">Reserve during your stay</p><div class="reel-nav"></div></div>
-    </div>
-    <ol class="reel reel-sm" id="stay-reel" aria-label="Experiences to reserve during your stay">${U.reelItems()}</ol>
-    <div class="wrap sx-links"><a class="link-arrow" href="tel:+18555938473">Plan with our concierge${icon('arrow-right')}</a><a class="link-arrow" href="experiences.html">All experiences${icon('arrow-right')}</a></div>
-  </section>
 
   <section class="wrap more" aria-labelledby="h-more"><h2 id="h-more" class="section-head" style="margin:0"></h2><div class="grid" id="more"></div></section>
   <div class="mobile-bar" id="mobile-bar"></div>`;
@@ -118,20 +141,11 @@
   /* ---------- gallery: any photo, or "show all", opens the lightbox ---------- */
   main.addEventListener('click', (e) => { const b = e.target.closest('[data-photo]'); if (b) U.openLightbox(P, +b.dataset.photo, stay.name); });
 
-  /* ---------- what to reserve: the shared reel of portrait films ---------- */
-  U.initReel($('#stay-reel'), $('#included .reel-nav'));
 
-  const toggle = $('.amenities-toggle');
-  toggle?.addEventListener('click', () => {
-    const box = $('#amenities');
-    const open = box.toggleAttribute('data-collapsed');
-    toggle.setAttribute('aria-expanded', String(!open));
-    toggle.textContent = open ? `Show all ${amenityCount} amenities` : 'Show fewer';
-  });
 
   /* ---------- booking ---------- */
   const inline = U.Calendar($('#inline-cal'), {
-    stay, checkIn: state.checkIn, checkOut: state.checkOut, months: 2, showLegend: true,
+    stay, checkIn: state.checkIn, checkOut: state.checkOut, showLegend: true,
     onChange(ci, co) { setDates(ci, co, 'inline'); },
   });
 
@@ -146,64 +160,140 @@
   const guestsLabel = () => U.guestsLabel(state.adults, state.children);
   const q = () => (state.checkIn && state.checkOut ? B.quote(stay, state.checkIn, state.checkOut) : null);
 
-  function breakdownHtml(qt) {
-    return `<div class="breakdown">
-      <details><summary class="row"><span>${B.money(qt.average)} avg. x ${qt.count} ${qt.count === 1 ? 'night' : 'nights'}</span><span>${B.money(qt.subtotal)}</span></summary>
-        <div class="nights">${qt.nights.map((n) => `<div><span>${B.shortDate(n.date)}</span><span class="tabular">${B.money(n.rate)}</span></div>`).join('')}</div></details>
-      <div class="row"><span>Cleaning fee</span><span>${B.money(qt.cleaning)}</span></div>
-      <div class="row"><span>Taxes (est. ${Math.round(B.TAX_RATE * 100)}%)</span><span>${B.money(qt.taxes)}</span></div>
-      <div class="row total"><span>Total</span><span>${B.money(qt.total)}</span></div>
-    </div>`;
+  const breakdownHtml = (qt) => U.breakdownHtml(qt, totalLabel());
+
+  // promo code: the prototype has no coupon list, so a code is carried to secure checkout, which validates it and applies the discount
+  // a code (and add-ons, below) come back with the guest from checkout's Edit link
+  let promo = String(new URLSearchParams(location.search).get('promo') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 32), promoOpen = false;
+  const promoHtml = () => `<div class="promo">${promo
+    ? `<p class="promo-on">${icon('check')}<span>Code <strong>${esc(promo)}</strong> is applied at checkout</span><button type="button" class="link" data-promo="remove" aria-label="Remove code ${esc(promo)}">Remove</button></p>`
+    : promoOpen
+      ? `<form class="promo-form"><label><span class="sr-only">Promo code</span><input name="code" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Promo code"></label><button type="submit" class="btn btn-ghost btn-sm">Apply</button></form>`
+      : '<button type="button" class="link promo-add" data-promo="open">Add a promo code</button>'}</div>`;
+  // every copy (card, phone sheet, review) shows the same code; focus stays in the copy the guest used
+  function updatePromo(from, focusSel) {
+    const i = $$('.promo').indexOf(from);
+    $$('.promo').forEach((el) => (el.outerHTML = promoHtml()));
+    $(focusSel, $$('.promo')[i])?.focus();
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-promo]');
+    if (!b) return;
+    if (b.dataset.promo === 'open') promoOpen = true; else promo = '';
+    updatePromo(b.closest('.promo'), promoOpen && !promo ? 'input' : '.promo-add');
+  });
+  document.addEventListener('submit', (e) => {
+    const f = e.target.closest('.promo-form');
+    if (!f) return;
+    e.preventDefault();
+    const code = f.code.value.trim().toUpperCase();
+    if (!code) return f.code.focus();
+    promo = code; promoOpen = false;
+    updatePromo(f.closest('.promo'), '[data-promo="remove"]');
+  });
+
+  // add-ons from the reel: not priced on this site (the concierge confirms times and pricing), so they sit beside the total, never in it
+  const addons = new Set();
+  let freshAddon = '';
+  const addonName = (k) => U.EXPERIENCES.find((x) => x[0] === k)[2];
+  const addonImg = (k, cls = '') => `<img src="assets/img/x-${k}.webp" alt="" width="1080" height="1350"${cls ? ` class="${cls}"` : ''}>`;
+  const addonsNote = '<p class="addons-note">Not in the total. Our concierge confirms times and pricing.</p>';
+  const totalLabel = () => (addons.size ? 'Total before add-ons' : 'Total');
+  // add-ons never lengthen anything: a fixed-size field (sat beside Guests on the card) whose full list opens in a panel
+  const addonsBtn = (thumbs) => (addons.size ? `<button type="button" class="field-btn addons-btn${addons.size === 1 && freshAddon ? ' is-new' : ''}" data-open="addons" aria-haspopup="dialog" aria-expanded="false"><span class="label">Add-ons</span><span class="value">${addons.size} requested</span>${thumbs ? `<span class="addons-thumbs" aria-hidden="true">${[...addons].slice(-4).map((k) => addonImg(k, k === freshAddon ? 'is-new' : '')).join('')}</span>` : ''}</button>` : '');
+  // the phone sheet and the review: the same field, with the newest four photos and the note
+  const addonsHtml = () => (addons.size ? `<div class="addons">${addonsBtn(true)}${addonsNote}</div>` : '');
+  function toggleAddon(k) {
+    const on = !addons.has(k);
+    if (on) addons.add(k); else addons.delete(k);
+    freshAddon = on ? k : '';
+    $$(`.xr-add[data-addon="${k}"]`).forEach((r) => { r.setAttribute('aria-pressed', String(on)); r.innerHTML = `${icon(on ? 'check' : 'plus')}<span>${on ? 'Added' : 'Add'}</span>`; });
+    renderBooking();
+    $$('.sheet-sum .addons, dialog .addons').forEach((el) => (el.outerHTML = addonsHtml()));
+    $$('.breakdown .total span:first-child').forEach((s) => (s.textContent = totalLabel()));
+    freshAddon = '';
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-addon]'); if (b) toggleAddon(b.dataset.addon); });
+  // the panel keeps its size while open (Remove greys a row out, Add back undoes it), so nothing jumps; removals land on close
+  function openAddons(trigger) {
+    const ctx = trigger.closest('#book-card, dialog'), box = trigger.closest('.book-fields');
+    let list;
+    const { dlg } = U.openPopover(trigger, (body) => {
+      list = body;
+      body.innerHTML = `<ul class="addons-list">${[...addons].map((k) => `<li>${addonImg(k)}<span class="addons-name">${esc(addonName(k))}</span><button type="button" class="link" data-drop="${k}"><span>Remove</span><span class="sr-only"> ${esc(addonName(k))}</span></button></li>`).join('')}</ul>${addonsNote}`;
+      body.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-drop]');
+        if (b) b.firstChild.textContent = b.closest('li').classList.toggle('is-off') ? 'Add back' : 'Remove';
+      });
+    }, { title: 'Add-ons requested', width: box?.offsetWidth || 380, onClose() {
+      $$('.is-off [data-drop]', list).forEach((b) => toggleAddon(b.dataset.drop));
+      // the row was redrawn (or is gone), so hand focus to its replacement
+      if (!trigger.isConnected) ($('[data-open="addons"]', ctx) || $('.btn-primary', ctx))?.focus({ preventScroll: true });
+    } });
+    // on the card the panel sits square under the whole fields box, as the date and guest panels do
+    if (box && !U.isSheet()) dlg.style.left = box.getBoundingClientRect().left + 'px';
   }
 
   function renderBooking() {
-    const qt = q();
+    const qt = q(), from = B.fromPrice(stay);
     const dateVal = (d) => (d ? B.fmt(d, { weekday: 'short', month: 'short', day: 'numeric' }) : 'Add date');
     $('#book-card').innerHTML = `
-      <div class="book-price">${qt ? `<strong>${B.money(qt.total)}</strong><span>total for ${qt.count} ${qt.count === 1 ? 'night' : 'nights'}</span>` : `<strong>From ${B.money(B.fromPrice(stay))}</strong><span>a night, fees included</span>`}</div>
+      <div class="book-price">${qt ? `<strong>${B.money(qt.total)}</strong><span>total for ${qt.count} ${qt.count === 1 ? 'night' : 'nights'}</span>` : (from === null ? '<strong>Call for rates</strong><span>not bookable online yet</span>' : `<strong>From ${B.money(from)}</strong><span>per night</span>`)}</div>
       ${dateNotice ? `<p class="book-error" role="alert">${esc(dateNotice)}</p>` : ''}
       <div class="book-fields">
         <button type="button" class="field-btn" data-open="dates" aria-haspopup="dialog" aria-expanded="false"><span class="label">Check in</span><span class="value${state.checkIn ? '' : ' is-empty'}">${dateVal(state.checkIn)}</span></button>
         <button type="button" class="field-btn" data-open="dates" aria-haspopup="dialog" aria-expanded="false"><span class="label">Check out</span><span class="value${state.checkOut ? '' : ' is-empty'}">${dateVal(state.checkOut)}</span></button>
         <button type="button" class="field-btn" data-open="guests" aria-haspopup="dialog" aria-expanded="false"><span class="label">Guests</span><span class="value">${guestsLabel()}</span></button>
+        ${addonsBtn(false)}
       </div>
-      ${qt ? breakdownHtml(qt) : ''}
+      ${qt ? breakdownHtml(qt) + promoHtml() : ''}
       ${qt ? '<button type="button" class="btn btn-primary btn-block" data-open="review">Reserve</button>' : '<button type="button" class="btn btn-primary btn-block" data-open="dates">Check availability</button>'}
-      <p class="book-note">${qt ? 'Nothing is charged yet. You review everything first.' : 'Totals include fees. Taxes are estimated until checkout.'}</p>
+      <p class="book-note">${qt ? 'Nothing is charged yet. You review everything first.' : 'Plus a $' + B.RESORT_FEE + ' nightly resort fee and taxes at checkout.'}</p>
       <p class="book-help">${icon('phone')}Questions? <a href="tel:+18555938473">855.593.8473</a></p>`;
 
     $('#mobile-bar').innerHTML = qt
       ? `<p><strong>${B.money(qt.total)} total</strong>${B.rangeLabel(state.checkIn, state.checkOut)}, ${qt.count} ${qt.count === 1 ? 'night' : 'nights'}</p><button type="button" class="btn btn-primary" data-open="sheet">Reserve</button>`
-      : `<p><strong>From ${B.money(B.fromPrice(stay))}</strong>a night, fees included</p><button type="button" class="btn btn-primary" data-open="sheet">Check dates</button>`;
+      : from === null ? '<p><strong>Call for rates</strong>not bookable online yet</p><a class="btn btn-primary" href="tel:+18555938473">Call</a>' : `<p><strong>From ${B.money(from)}</strong>per night</p><button type="button" class="btn btn-primary" data-open="sheet">Check dates</button>`;
   }
 
   function openDates(trigger) {
     U.openPopover(trigger, (body, close) => {
       body.innerHTML = '<div></div>';
-      const cal = U.Calendar(body.firstChild, { stay, checkIn: state.checkIn, checkOut: state.checkOut, months: 2, showLegend: true, onChange: (ci, co) => setDates(ci, co), onComplete: () => setTimeout(close, 220) });
+      const cal = U.Calendar(body.firstChild, { stay, checkIn: state.checkIn, checkOut: state.checkOut, showLegend: true, onChange: (ci, co) => setDates(ci, co), onComplete: () => setTimeout(close, 220) });
       requestAnimationFrame(() => cal.focus());
-    }, { width: 820 });
+    }, { width: 440 });
   }
   function openGuests(trigger) {
     U.openPopover(trigger, (body) => {
       U.GuestPicker(body, { adults: state.adults, children: state.children, max: stay.sleeps, onChange(a, ch) { state.adults = a; state.children = ch; U.writeState(state, ['adults', 'children']); renderBooking(); } });
-      requestAnimationFrame(() => $('.step-btn:not(:disabled)', body)?.focus());
+      requestAnimationFrame(() => U.touchFirst() || $('.step-btn:not(:disabled)', body)?.focus());
     }, { width: 360 });
   }
 
   // mobile: one sheet holds dates, guests, price and the reserve action
   function openSheet(trigger) {
     U.openPopover(trigger, (body, close) => {
-      body.innerHTML = `<h2 style="font-size:22px;margin:4px 0 12px">${esc(unit)}</h2><div class="sheet-cal"></div><div class="sheet-guests"></div><div class="sheet-sum" style="display:grid;gap:16px;margin-top:8px"></div>`;
+      body.innerHTML = `<div class="sheet-cal"></div><div class="sheet-guests"></div><div class="sheet-sum"></div><div class="sheet-foot"></div>`;
+      // the price and the action stay pinned to the foot of the sheet while the guest scrolls through dates and guests
       const sum = () => {
         const qt = q();
-        $('.sheet-sum', body).innerHTML = qt ? breakdownHtml(qt) + '<button type="button" class="btn btn-primary btn-block" data-act="review">Reserve</button><p class="book-note">Nothing is charged yet. You review everything first.</p>' : '';
+        $('.sheet-sum', body).innerHTML = qt ? breakdownHtml(qt) + promoHtml() + addonsHtml() + '<p class="book-note">Nothing is charged yet. You review everything first.</p>' : '';
+        $('.sheet-foot', body).innerHTML = qt
+          ? `<p><strong>${B.money(qt.total)} total</strong>${B.rangeLabel(state.checkIn, state.checkOut)}, ${qt.count} ${qt.count === 1 ? 'night' : 'nights'}</p><button type="button" class="btn btn-primary" data-act="review">Reserve</button>`
+          : `<p><strong>From ${B.money(B.fromPrice(stay))}</strong>per night</p><button type="button" class="btn btn-primary" disabled>Add dates</button>`;
       };
       U.Calendar($('.sheet-cal', body), { stay, checkIn: state.checkIn, checkOut: state.checkOut, onChange: (ci, co) => { setDates(ci, co); sum(); } });
       U.GuestPicker($('.sheet-guests', body), { adults: state.adults, children: state.children, max: stay.sleeps, onChange(a, ch) { state.adults = a; state.children = ch; U.writeState(state, ['adults', 'children']); renderBooking(); } });
       body.addEventListener('click', (e) => { if (e.target.closest('[data-act="review"]')) { close(); setTimeout(openReview, 250); } });
       sum();
-    });
+    }, { title: unit, width: Math.min(440, innerWidth - 32) });
+  }
+
+  function checkoutHref() {
+    const p = new URLSearchParams(U.stayHref(stay, state).split('?')[1]);
+    if (promo) p.set('promo', promo);
+    if (addons.size) p.set('addons', [...addons].join(','));
+    return 'checkout.html?' + p;
   }
 
   function openReview() {
@@ -211,6 +301,7 @@
     if (!qt) return;
     const dlg = document.createElement('dialog');
     dlg.className = 'modal';
+    dlg.autofocus = true; // focus the dialog, not its close button, so a tap doesn't open it with a ring showing
     dlg.setAttribute('aria-labelledby', 'review-title');
     dlg.innerHTML = `<div class="modal-head"><h2 id="review-title">Review your stay</h2><button type="button" class="icon-btn" data-close aria-label="Close">${icon('x')}</button></div>
       <div class="modal-body">
@@ -221,10 +312,26 @@
           <div class="row"><span>Guests</span><span>${guestsLabel()}</span></div>
         </div>
         ${breakdownHtml(qt)}
-        <p class="notice">${icon('info')}<span>Prototype hand-off: in production this button opens The Preserve's secure checkout with these dates, where payment and the cancellation policy are confirmed.</span></p>
-        <a class="btn btn-primary btn-block" href="https://book.thepreserveri.com/stays/${encodeURIComponent(stay.slug)}" target="_blank" rel="noopener">Continue to secure checkout</a>
+        ${promoHtml()}
+        ${addonsHtml()}
+        <p class="notice">${icon('lock-simple')}<span>Next: your details and payment. Nothing is charged until you complete your booking.</span></p>
+        <a class="btn btn-primary btn-block" href="${checkoutHref()}">Continue to checkout</a>
         <button type="button" class="btn btn-ghost btn-block" data-close>Change dates or guests</button>
       </div>`;
+    document.body.appendChild(dlg);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+    dlg.addEventListener('close', () => setTimeout(() => dlg.remove(), 300));
+    dlg.showModal();
+  }
+
+  // every amenity, group by group: the title beside its items, the items in two columns
+  function openAmenities() {
+    const dlg = document.createElement('dialog');
+    dlg.className = 'modal amen-modal';
+    dlg.autofocus = true;
+    dlg.setAttribute('aria-labelledby', 'amen-title');
+    dlg.innerHTML = `<div class="modal-head"><div><h2 id="amen-title">What this stay offers</h2><p>${amenityCount} amenities at ${esc(unit)}</p></div><button type="button" class="icon-btn" data-close aria-label="Close">${icon('x')}</button></div>
+      <div class="modal-body">${groups.map(([g, items]) => `<section class="amen-sec"><h3>${g}</h3>${amenityList(items)}</section>`).join('')}</div>`;
     document.body.appendChild(dlg);
     dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
     dlg.addEventListener('close', () => setTimeout(() => dlg.remove(), 300));
@@ -238,6 +345,9 @@
     if (k === 'dates') openDates(t.closest('.book-card') ? $('.book-fields .field-btn', $('#book-card')) : t);
     if (k === 'guests') openGuests(t);
     if (k === 'review') openReview();
+    if (k === 'amenities') openAmenities();
+    if (k === 'included') U.openIncluded();
+    if (k === 'addons') openAddons(t);
     if (k === 'sheet') q() ? openReview() : openSheet(t);
   });
 
@@ -248,6 +358,7 @@
   $('#h-more').textContent = same.length >= 3 ? 'More at ' + c.name : 'Other homes for ' + stay.sleeps;
   $('#more').innerHTML = more.map((s, i) => U.cardHtml(s, state, { index: i })).join('');
 
+  new Set((new URLSearchParams(location.search).get('addons') || '').split(',')).forEach((k) => U.EXPERIENCES.some((x) => x[0] === k) && toggleAddon(k));
   renderBooking();
   U.reveal();
 })();

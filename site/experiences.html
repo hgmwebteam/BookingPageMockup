@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Experiences | The Preserve Sporting Club &amp; Resort</title>
-  <meta name="description" content="Sporting clays, a Bentley on the trails, the Hilltop Spa, Double Barrel Steak and bourbon in the Maker's Mark Hobbit House. Experiences at The Preserve in Richmond, Rhode Island.">
+  <meta name="description" content="Sporting clays, a Bentley on the trails, the Valmont Spa, Double Barrel Steak and bourbon in the Maker's Mark Hobbit House. Experiences at The Preserve in Richmond, Rhode Island.">
   <meta name="theme-color" content="#5c1910">
   <link rel="icon" href="assets/img/crest.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&amp;family=Cinzel:wght@400..600&amp;family=Jost:wght@400..600&amp;display=swap">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/dkg2spb.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..600&amp;display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -26,11 +28,12 @@
       <nav class="primary-nav" aria-label="Primary">
         <a href="stays.html">Stays</a>
         <a href="experiences.html" aria-current="page">Experiences</a>
-        <a href="index.html#estate">The estate</a>
       </nav>
       <div class="header-actions">
-        <a class="header-phone" href="tel:+18555938473" aria-label="Call reservations, 855 593 8473"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>855.593.8473</span></a>
+        <a class="icon-btn header-phone" href="tel:+18555938473" aria-label="Call reservations, 855 593 8473" title="855.593.8473"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
+        <a class="icon-btn header-email" href="mailto:info@thepreserveri.com" aria-label="Email The Preserve, info@thepreserveri.com" title="info@thepreserveri.com"><svg class="icon" aria-hidden="true"><use href="#i-envelope-simple"/></svg></a>
         <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="Dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></button>
         <a class="btn btn-primary btn-sm header-cta" href="stays.html">Find a stay</a>
       </div>
     </div>
@@ -43,215 +46,231 @@
         <h1 id="xp-title">Experiences</h1>
         <p class="xp-hero-lede">More than fifty ways to spend your days across 3,500 private acres, all a short ride from your door.</p>
       </div>
-      <button type="button" class="film-btn" id="film-btn" aria-label="Pause film"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
     </section>
 
-    <nav class="wrap xcat" aria-label="Experience categories">
-      <a href="#sporting"><img src="assets/img/x-shooting-sports.webp" alt="" width="1080" height="1920"><span>Sporting</span></a>
-      <a href="#wellness"><img src="assets/img/x-hilltop-spa.webp" alt="" width="1080" height="1920"><span>Wellness</span></a>
-      <a href="#dining"><img src="assets/img/x-double-barrel-steak.webp" alt="" width="1080" height="1920"><span>Dining</span></a>
-      <a href="#outdoors"><img src="assets/img/xp-equestrian.webp" alt="" width="960" height="540"><span>Outdoors</span></a>
+    <!-- the categories, docked under the header as you scroll; the one you are in is underlined -->
+    <nav class="xcat" aria-label="Experience categories">
+      <div class="wrap xcat-inner">
+        <a href="#sporting"><span class="n">01</span>Sporting</a>
+        <a href="#wellness"><span class="n">02</span>Wellness</a>
+        <a href="#dining"><span class="n">03</span>Dining</a>
+        <a href="#outdoors"><span class="n">04</span>Outdoors</a>
+        <a href="#seasons"><span class="n">05</span>Across the seasons</a>
+      </div>
     </nav>
 
-    <section class="wrap xsec" id="sporting" aria-labelledby="sporting-title">
-      <header class="xsec-head" data-reveal>
+    <!-- each category: a numbered head, one signature experience as a full-width film, then the rest as cards -->
+    <section class="xsec" id="sporting" aria-labelledby="sporting-title">
+      <header class="wrap xsec-head" data-reveal>
+        <p class="xsec-num">01</p>
         <h2 id="sporting-title">Sporting</h2>
-        <p>Clays in the woods, a 150-yard indoor range, a Bentley on the trails and eighteen holes of par 3.</p>
+        <p class="xsec-lede">Clays in the woods, a 150-yard indoor range, a Bentley on the trails and eighteen holes of par 3.</p>
       </header>
 
-      <article class="xf" id="shooting-sports" aria-labelledby="xf-shooting">
-        <figure class="xf-media" data-reveal>
-          <img src="assets/img/x-shooting-sports.webp" alt="Two guests walking past the Shooting Sports sign on an autumn path" loading="lazy" width="1080" height="1920">
-          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/video/shooting-sports.mp4" type="video/mp4"></video>
-          <button type="button" class="xf-play" data-name="Shooting Sports" aria-label="Play film: Shooting Sports"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-        </figure>
-        <div class="xf-copy" data-reveal>
-          <h3 id="xf-shooting">Shooting Sports</h3>
-          <p class="xf-tag">The Northeast's premier shooting grounds</p>
-          <p>The 19-station sporting clays course runs more than a mile and a half through the woods, with six clay throwers at every station. Indoors, 24 stations cover pistol, rifle and archery, with a firearms training simulator.</p>
-          <dl class="xf-facts">
-            <div><dt>Outdoors</dt><dd>Two sporting clays courses and two heated, covered five-stand courses</dd></div>
-            <div><dt>Indoors</dt><dd>Lanes from 33 to 150 yards, open year-round</dd></div>
-            <div><dt>Ages</dt><dd>18 and up for sporting clays</dd></div>
-            <div><dt>Before you shoot</dt><dd>A safety waiver is required</dd></div>
-          </dl>
-          <a class="link-arrow" href="tel:+18555938473">Arrange with the concierge<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <article class="xfeat" id="shooting-sports" aria-labelledby="xf-clays">
+        <div class="wrap xfeat-inner">
+          <figure class="xfeat-film x-film" data-reveal>
+            <img src="assets/img/x-shooting-sports.webp" alt="Two guests walking past the Shooting Sports sign on an autumn path" loading="lazy" width="1080" height="1920">
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/video/shooting-sports.mp4" type="video/mp4"></video>
+          </figure>
+          <div class="xfeat-copy" data-reveal>
+            <p class="xfeat-kicker">Signature experience</p>
+            <h3 id="xf-clays">Sporting Clays</h3>
+            <p class="xfeat-tag">The Northeast's premier shooting grounds</p>
+            <p>The 19-station course runs more than a mile and a half through the woods, with six clay throwers at every station.</p>
+            <dl class="xfeat-facts">
+              <div><dt>Courses</dt><dd>Two sporting clays courses and two heated, covered five-stand courses</dd></div>
+              <div><dt>Ages</dt><dd>18 and up</dd></div>
+              <div><dt>Before you shoot</dt><dd>A safety waiver is required</dd></div>
+            </dl>
+            <a class="link-arrow" href="tel:+18555938473">Arrange with the concierge<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
         </div>
       </article>
 
-      <article class="xf is-flip" id="bentley-off-roader" aria-labelledby="xf-bentley">
-        <figure class="xf-media" data-reveal>
-          <img src="assets/img/x-bentley-off-roader.webp" alt="A Bentley Bentayga on a forest trail" loading="lazy" width="1080" height="1920">
-          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/video/bentley-off-roader.mp4" type="video/mp4"></video>
-          <button type="button" class="xf-play" data-name="Bentley Off-Road" aria-label="Play film: Bentley Off-Road"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-        </figure>
-        <div class="xf-copy" data-reveal>
-          <h3 id="xf-bentley">Bentley Off-Road</h3>
-          <p class="xf-tag">A Bentayga, the trails and an instructor</p>
+      <div class="wrap xcards" style="--cols:4">
+        <article class="xcard" id="indoor-range" aria-labelledby="xc-range" data-reveal data-reveal-index="0">
+          <figure class="xcard-media"><img src="assets/img/x-indoor-range.webp" alt="The long, covered lanes of the indoor shooting range" loading="lazy" width="864" height="1080"></figure>
+          <h3 id="xc-range">Indoor Shooting Range</h3>
+          <p class="xcard-tag">24 stations, open year-round</p>
+          <p>Pistol, rifle and archery on lanes from 33 to 150 yards, with a firearms training simulator.</p>
+          <a class="link-arrow" href="tel:+18555938473">Ask the concierge<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </article>
+        <article class="xcard" id="pheasant-hunting" aria-labelledby="xc-pheasant" data-reveal data-reveal-index="1">
+          <figure class="xcard-media"><img src="assets/img/x-pheasant-hunting.webp" alt="A guest raising a shotgun among the pines" loading="lazy" width="900" height="1124"></figure>
+          <h3 id="xc-pheasant">Pheasant Hunting</h3>
+          <p class="xcard-tag">Walk the woods for pheasant</p>
+          <p>Our concierge arranges the dates and the details.</p>
+          <a class="link-arrow" href="tel:+18555938473">Ask the concierge<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </article>
+        <article class="xcard" id="bentley-off-roader" aria-labelledby="xc-bentley" data-reveal data-reveal-index="2">
+          <figure class="xcard-media x-film">
+            <img src="assets/img/x-bentley-off-roader.webp" alt="A Bentley Bentayga on a forest trail" loading="lazy" width="1080" height="1920">
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/video/bentley-off-roader.mp4" type="video/mp4"></video>
+          </figure>
+          <h3 id="xc-bentley">Bentley Off-Road</h3>
+          <p class="xcard-tag">A Bentayga, the trails and an instructor</p>
           <p>Take a Bentley Bentayga onto the estate's off-road trails, with an instructor to guide the drive.</p>
-          <dl class="xf-facts">
-            <div><dt>Group</dt><dd>Up to three people</dd></div>
-            <div><dt>Included</dt><dd>An off-road instructor</dd></div>
-            <div><dt>Open to</dt><dd>Members and guests</dd></div>
-          </dl>
-          <a class="link-arrow" href="tel:+18555938473">Arrange with the concierge<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-        </div>
-      </article>
-
-      <article class="xf" id="par-3-course" aria-labelledby="xf-golf">
-        <figure class="xf-media" data-reveal>
-          <img src="assets/img/x-par-3-course.webp" alt="Aerial view of the par 3 course through autumn forest" loading="lazy" width="1080" height="1920">
-          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/video/par-3-course.mp4" type="video/mp4"></video>
-          <button type="button" class="xf-play" data-name="The Mountain Course" aria-label="Play film: The Mountain Course"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-        </figure>
-        <div class="xf-copy" data-reveal>
-          <h3 id="xf-golf">The Mountain Course</h3>
-          <p class="xf-tag">Eighteen holes of par 3</p>
+          <p class="xcard-meta">Up to three people · Members and guests</p>
+          <a class="link-arrow" href="tel:+18555938473">Ask the concierge<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </article>
+        <article class="xcard" id="par-3-course" aria-labelledby="xc-golf" data-reveal data-reveal-index="3">
+          <figure class="xcard-media x-film">
+            <img src="assets/img/x-par-3-course.webp" alt="Aerial view of the Executive Golf Course through autumn forest" loading="lazy" width="1080" height="1920">
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/video/par-3-course.mp4" type="video/mp4"></video>
+          </figure>
+          <h3 id="xc-golf">Executive Golf Course</h3>
+          <p class="xcard-tag">Eighteen holes of par 3</p>
           <p>Designed by Robert McNeil and the Northeast Golf Company, with a hybrid cross-country par 34 layout for a longer round.</p>
-          <dl class="xf-facts">
-            <div><dt>Rounds</dt><dd>Nine or eighteen holes, cart included</dd></div>
-            <div><dt>Season</dt><dd>Seasonal, for all ages</dd></div>
-          </dl>
-          <a class="link-arrow" href="tel:+18555938473">Arrange with the concierge<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-        </div>
-      </article>
+          <p class="xcard-meta">Nine or eighteen holes, cart included · Seasonal, all ages</p>
+          <a class="link-arrow" href="tel:+18555938473">Ask the concierge<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </article>
+      </div>
     </section>
 
-    <section class="wrap xsec" id="wellness" aria-labelledby="wellness-title">
-      <header class="xsec-head" data-reveal>
+    <section class="xsec" id="wellness" aria-labelledby="wellness-title">
+      <header class="wrap xsec-head" data-reveal>
+        <p class="xsec-num">02</p>
         <h2 id="wellness-title">Wellness</h2>
-        <p>Twelve thousand square feet of spa at Hilltop Lodge.</p>
+        <p class="xsec-lede">Twelve thousand square feet of spa at Hilltop Lodge.</p>
       </header>
 
-      <article class="xf is-flip" id="hilltop-spa" aria-labelledby="xf-spa">
-        <figure class="xf-media" data-reveal>
-          <img src="assets/img/x-hilltop-spa.webp" alt="A treatment room at the Hilltop Spa with robes and two massage tables" loading="lazy" width="1080" height="1920">
-          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/video/hilltop-spa.mp4" type="video/mp4"></video>
-          <button type="button" class="xf-play" data-name="Hilltop Spa" aria-label="Play film: Hilltop Spa"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-        </figure>
-        <div class="xf-copy" data-reveal>
-          <h3 id="xf-spa">Hilltop Spa</h3>
-          <p class="xf-tag">Treatments, whirlpools and an infinity-edge pool</p>
-          <p>Massages, facials, body scrubs, manicures, pedicures and a full array of hair services, with two large heated whirlpools, a cold plunge shower and an outdoor infinity-edge pool.</p>
-          <dl class="xf-facts">
-            <div><dt>Open</dt><dd>Daily, year-round</dd></div>
-            <div><dt>Ages</dt><dd>18 and up</dd></div>
-            <div><dt>Signature</dt><dd>Half-day rituals in the forest and the treetops</dd></div>
-          </dl>
-          <a class="link-arrow" href="tel:+18555938473">Arrange with the concierge<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <article class="xfeat is-flip" id="hilltop-spa" aria-labelledby="xf-spa">
+        <div class="wrap xfeat-inner">
+          <figure class="xfeat-film x-film" data-reveal>
+            <img src="assets/img/x-hilltop-spa.webp" alt="A treatment room at the Valmont Spa with robes and two massage tables" loading="lazy" width="1080" height="1920">
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/video/hilltop-spa.mp4" type="video/mp4"></video>
+          </figure>
+          <div class="xfeat-copy" data-reveal>
+            <p class="xfeat-kicker">Signature experience</p>
+            <h3 id="xf-spa">Valmont Spa</h3>
+            <p class="xfeat-tag">Treatments, whirlpools and an infinity-edge pool</p>
+            <p>Massages, facials, body scrubs, manicures, pedicures and a full array of hair services, with two large heated whirlpools, a cold plunge shower and an outdoor infinity-edge pool.</p>
+            <dl class="xfeat-facts">
+              <div><dt>Open</dt><dd>Daily, year-round</dd></div>
+              <div><dt>Ages</dt><dd>18 and up</dd></div>
+              <div><dt>Signature</dt><dd>Half-day rituals in the forest and the treetops</dd></div>
+            </dl>
+            <a class="link-arrow" href="tel:+18555938473">Arrange with the concierge<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
         </div>
       </article>
     </section>
 
-    <section class="wrap xsec" id="dining" aria-labelledby="dining-title">
-      <header class="xsec-head" data-reveal>
+    <section class="xsec" id="dining" aria-labelledby="dining-title">
+      <header class="wrap xsec-head" data-reveal>
+        <p class="xsec-num">03</p>
         <h2 id="dining-title">Dining</h2>
-        <p>A steakhouse open to the public, bourbon in a hobbit house and Scotch in a safari tent.</p>
+        <p class="xsec-lede">A steakhouse open to the public, bourbon in a hobbit house and Scotch in a safari tent.</p>
       </header>
 
-      <article class="xf" id="double-barrel-steak" aria-labelledby="xf-db">
-        <figure class="xf-media" data-reveal>
-          <img src="assets/img/x-double-barrel-steak.webp" alt="A steak with red wine at Double Barrel Steak" loading="lazy" width="1080" height="1920">
-          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/video/double-barrel-steak.mp4" type="video/mp4"></video>
-          <button type="button" class="xf-play" data-name="Double Barrel Steak" aria-label="Play film: Double Barrel Steak"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-        </figure>
-        <div class="xf-copy" data-reveal>
-          <h3 id="xf-db">Double Barrel Steak</h3>
-          <p class="xf-tag">Modern American steakhouse</p>
+      <article class="xfeat" id="makers-mark-hobbit-house-2" aria-labelledby="xf-hobbit">
+        <div class="wrap xfeat-inner">
+          <figure class="xfeat-film x-film" data-reveal>
+            <img src="assets/img/x-makers-mark-hobbit-house-2.webp" alt="The round door of a Maker's Mark Hobbit House set into a grassy hill" loading="lazy" width="1080" height="1920">
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/video/makers-mark-hobbit-house-2.mp4" type="video/mp4"></video>
+          </figure>
+          <div class="xfeat-copy" data-reveal>
+            <p class="xfeat-kicker">Signature experience</p>
+            <h3 id="xf-hobbit">Maker's Mark Hobbit House</h3>
+            <p class="xfeat-tag">Bourbon pairings and a fire pit under the stars</p>
+            <p>Three Hobbit House getaways, each with an upscale grill menu and fine bourbon pairings around a custom Maker's Mark wood table.</p>
+            <dl class="xfeat-facts">
+              <div><dt>Served</dt><dd>Lunch or dinner</dd></div>
+              <div><dt>Package</dt><dd>The Hobbit House Getaway pairs the dinner with a two-bedroom suite</dd></div>
+            </dl>
+            <a class="link-arrow" href="tel:+18555938473">Arrange with the concierge<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <div class="wrap xcards">
+        <article class="xcard" id="double-barrel-steak" aria-labelledby="xc-db" data-reveal data-reveal-index="0">
+          <figure class="xcard-media x-film">
+            <img src="assets/img/x-double-barrel-steak.webp" alt="A steak with red wine at Double Barrel Steak" loading="lazy" width="1080" height="1920">
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/video/double-barrel-steak.mp4" type="video/mp4"></video>
+          </figure>
+          <h3 id="xc-db">Double Barrel Steak</h3>
+          <p class="xcard-tag">Modern American steakhouse</p>
           <p>Steakhouse-inspired cooking, open to guests and the public alike.</p>
-          <dl class="xf-facts">
-            <div><dt>Dress</dt><dd>Resort casual; collared shirts for men</dd></div>
-            <div><dt>Reservations</dt><dd>833-DBSTEAK</dd></div>
-          </dl>
+          <p class="xcard-meta">Resort casual; collared shirts for men · Reservations 833-DBSTEAK</p>
           <a class="link-arrow" href="tel:+18333278325">Reserve a table<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-        </div>
-      </article>
-
-      <article class="xf is-flip" id="makers-mark-hobbit-house-2" aria-labelledby="xf-hobbit">
-        <figure class="xf-media" data-reveal>
-          <img src="assets/img/x-makers-mark-hobbit-house-2.webp" alt="The round door of a Maker's Mark Hobbit House set into a grassy hill" loading="lazy" width="1080" height="1920">
-          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="assets/video/makers-mark-hobbit-house-2.mp4" type="video/mp4"></video>
-          <button type="button" class="xf-play" data-name="Maker's Mark Hobbit House" aria-label="Play film: Maker's Mark Hobbit House"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-        </figure>
-        <div class="xf-copy" data-reveal>
-          <h3 id="xf-hobbit">Maker's Mark Hobbit House</h3>
-          <p class="xf-tag">Bourbon pairings and a fire pit under the stars</p>
-          <p>Three Hobbit House getaways, each with an upscale grill menu and fine bourbon pairings around a custom Maker's Mark wood table.</p>
-          <dl class="xf-facts">
-            <div><dt>Served</dt><dd>Lunch or dinner</dd></div>
-            <div><dt>Package</dt><dd>The Hobbit House Getaway pairs the dinner with a two-bedroom suite</dd></div>
-          </dl>
-          <a class="link-arrow" href="tel:+18555938473">Arrange with the concierge<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-        </div>
-      </article>
-
-      <aside class="xnote" data-reveal aria-labelledby="xf-scotch">
-        <h3 id="xf-scotch">Scotch and cigars in the safari tent</h3>
-        <p>Two hours with Laphroaig from 10 to 25 years, paired with Cohiba cigars, for up to sixteen guests. Ages 21 and up.</p>
-        <a class="link-arrow" href="tel:+18555938473">Arrange with the concierge<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-      </aside>
+        </article>
+        <!-- no photograph of the tent yet, so this one is set in type and spans the rest of the row -->
+        <article class="xcard is-text" id="safari-tent" aria-labelledby="xc-scotch" data-reveal data-reveal-index="1">
+          <h3 id="xc-scotch">Scotch and cigars in the safari tent</h3>
+          <p class="xcard-tag">Laphroaig and Cohiba</p>
+          <p>Two hours with Laphroaig from 10 to 25 years, paired with Cohiba cigars.</p>
+          <p class="xcard-meta">Up to sixteen guests · Ages 21 and up</p>
+          <a class="link-arrow" href="tel:+18555938473">Ask the concierge<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </article>
+      </div>
     </section>
 
-    <section class="wrap xsec" id="outdoors" aria-labelledby="outdoors-title">
-      <header class="xsec-head" data-reveal>
+    <section class="xsec" id="outdoors" aria-labelledby="outdoors-title">
+      <header class="wrap xsec-head" data-reveal>
+        <p class="xsec-num">04</p>
         <h2 id="outdoors-title">Outdoors</h2>
-        <p>For every age, in every season.</p>
+        <p class="xsec-lede">For every age, in every season.</p>
       </header>
-      <div class="mx-grid">
-        <article class="mx" data-reveal data-reveal-index="0">
-          <img src="assets/img/xp-equestrian.webp" alt="Horses running along the paddock fence at the Equestrian Center" loading="lazy" width="960" height="540">
-          <h3>Equestrian Center</h3>
+      <div class="wrap xcards is-wide">
+        <article class="xcard" id="equestrian" aria-labelledby="xc-horse" data-reveal data-reveal-index="0">
+          <figure class="xcard-media"><img src="assets/img/xp-equestrian.webp" alt="Horses running along the paddock fence at the Equestrian Center" loading="lazy" width="960" height="540"></figure>
+          <h3 id="xc-horse">Equestrian Center</h3>
           <p>Guided trail rides, riding lessons and carriage rides, with a large insulated indoor arena for any weather.</p>
-          <p class="mx-facts">Year-round, for ages 4 and up</p>
+          <p class="xcard-meta">Year-round · Ages 4 and up</p>
+          <a class="link-arrow" href="tel:+18555938473">Ask the concierge<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </article>
-        <article class="mx" data-reveal data-reveal-index="1">
-          <img src="assets/img/xp-fishing.webp" alt="A guest fly fishing on one of the estate's ponds" loading="lazy" width="960" height="540">
-          <h3>Fishing</h3>
+        <article class="xcard" id="fishing" aria-labelledby="xc-fish" data-reveal data-reveal-index="1">
+          <figure class="xcard-media"><img src="assets/img/xp-fishing.webp" alt="A guest fly fishing on one of the estate's ponds" loading="lazy" width="960" height="540"></figure>
+          <h3 id="xc-fish">Fishing</h3>
           <p>Ninety minutes on the estate's stocked ponds, casting for trout and bass.</p>
-          <p class="mx-facts">March 1 to November 1</p>
+          <p class="xcard-meta">March 1 to November 1</p>
+          <a class="link-arrow" href="tel:+18555938473">Ask the concierge<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </article>
-        <article class="mx" data-reveal data-reveal-index="2">
-          <img src="assets/img/xp-campfire.webp" alt="Guests toasting s'mores around a fire pit on the estate" loading="lazy" width="960" height="540">
-          <h3>Campfire happy hour</h3>
+        <article class="xcard" id="campfire" aria-labelledby="xc-fire" data-reveal data-reveal-index="2">
+          <figure class="xcard-media"><img src="assets/img/xp-campfire.webp" alt="Guests toasting s'mores around a fire pit on the estate" loading="lazy" width="960" height="540"></figure>
+          <h3 id="xc-fire">Campfire happy hour</h3>
           <p>As the day winds down, gather around the fire pit.</p>
         </article>
       </div>
-      <div class="mx-more" data-reveal>
-        <h3>And across the seasons</h3>
-        <ul>
-          <li>Archery</li>
-          <li>Ziplining</li>
-          <li>Rock climbing wall</li>
-          <li>Kayaking and canoeing</li>
-          <li>Paddle boarding</li>
-          <li>Clay and grass tennis</li>
-          <li>Axe throwing</li>
-          <li>Golf simulator</li>
-          <li>Hiking</li>
-          <li>Snowshoeing</li>
-          <li>Sledding</li>
-          <li>The Children's Club</li>
+    </section>
+
+    <section class="xsec" id="seasons" aria-labelledby="seasons-title">
+      <header class="wrap xsec-head" data-reveal>
+        <p class="xsec-num">05</p>
+        <h2 id="seasons-title">Across the seasons</h2>
+        <p class="xsec-lede">Twelve more ways to spend a day, depending on the time of year. Ask the concierge what is running during your stay.</p>
+      </header>
+      <div class="wrap">
+        <ul class="xseason" data-reveal>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>Archery</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-cable-car"/></svg>Ziplining</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mountains"/></svg>Rock climbing wall</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-boat"/></svg>Kayaking and canoeing</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-waves"/></svg>Paddle boarding</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-tennis-ball"/></svg>Clay and grass tennis</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-axe"/></svg>Axe throwing</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-monitor-play"/></svg>Golf simulator</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-person-simple-hike"/></svg>Hiking</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-snowflake"/></svg>Snowshoeing</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-person-simple-ski"/></svg>Sledding</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-balloon"/></svg>The Children's Club</li>
         </ul>
       </div>
     </section>
 
-    <section class="plan" aria-labelledby="plan-title">
-      <div class="wrap plan-inner">
-        <div>
-          <h2 id="plan-title">Your stay comes first</h2>
-          <p>Experiences are reserved and priced separately. Tell our concierge your dates and we will plan them around your stay. Every stay includes:</p>
-          <ul class="plan-incl">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-map-trifold"/></svg>The estate and its trails</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-swimming-pool"/></svg>Outdoor pool</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-barbell"/></svg>Fitness center</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Concierge planning</li>
-          </ul>
-        </div>
-        <div class="plan-actions">
+    <!-- the close: the estate from the air, one line and two ways forward -->
+    <section class="xclose" aria-labelledby="plan-title">
+      <img class="xclose-bg" src="assets/img/x-the-preserve.webp" alt="" loading="lazy" width="1080" height="1920">
+      <div class="wrap xclose-inner" data-reveal>
+        <h2 id="plan-title">Your stay comes first</h2>
+        <p>Experiences are reserved and priced separately. Tell our concierge your dates and we will plan them around your stay.</p>
+        <div class="xclose-actions">
           <a class="btn btn-primary" href="stays.html">Find your stay</a>
           <a class="btn btn-ghost" href="tel:+18555938473">Call the concierge</a>
-          <p>855.593.8473</p>
         </div>
+        <p class="xclose-note">Every stay includes the estate and its trails, the outdoor pool, the fitness center and concierge planning.</p>
       </div>
     </section>
   </main>

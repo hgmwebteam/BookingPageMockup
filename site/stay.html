@@ -10,13 +10,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://assets.guesty.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&amp;family=Cinzel:wght@400..600&amp;family=Jost:wght@400..600&amp;display=swap">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/dkg2spb.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..600&amp;display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <p class="proto-note">Design prototype. Rates and availability are illustrative. Photos and home details come from the live booking site.</p>
+  <p class="proto-note">Design prototype. Prices, photos and home details come from the live booking site (rates as of Nov 30, 2026).</p>
 
   <header class="site-header">
     <div class="wrap header-inner">
@@ -27,11 +29,12 @@
       <nav class="primary-nav" aria-label="Primary">
         <a href="stays.html">Stays</a>
         <a href="experiences.html">Experiences</a>
-        <a href="index.html#estate">The estate</a>
       </nav>
       <div class="header-actions">
-        <a class="header-phone" href="tel:+18555938473" aria-label="Call reservations, 855 593 8473"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>855.593.8473</span></a>
+        <a class="icon-btn header-phone" href="tel:+18555938473" aria-label="Call reservations, 855 593 8473" title="855.593.8473"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
+        <a class="icon-btn header-email" href="mailto:info@thepreserveri.com" aria-label="Email The Preserve, info@thepreserveri.com" title="info@thepreserveri.com"><svg class="icon" aria-hidden="true"><use href="#i-envelope-simple"/></svg></a>
         <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="Dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></button>
       </div>
     </div>
   </header>
@@ -56,6 +59,8 @@
 
   <script src="js/icons.js"></script>
   <script src="data/stays.js"></script>
+  <script src="data/rates.js"></script>
+  <script src="data/region-map.js"></script>
   <script src="js/booking.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/stay.js"></script>

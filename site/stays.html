@@ -10,13 +10,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://assets.guesty.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&amp;family=Cinzel:wght@400..600&amp;family=Jost:wght@400..600&amp;display=swap">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/dkg2spb.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..600&amp;display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="stays-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <p class="proto-note">Design prototype. Rates and availability are illustrative. Photos and home details come from the live booking site.</p>
+  <p class="proto-note">Design prototype. Prices, photos and home details come from the live booking site (rates as of Nov 30, 2026).</p>
 
   <header class="site-header">
     <div class="wrap header-inner">
@@ -27,26 +29,38 @@
       <nav class="primary-nav" aria-label="Primary">
         <a href="stays.html" aria-current="page">Stays</a>
         <a href="experiences.html">Experiences</a>
-        <a href="index.html#estate">The estate</a>
       </nav>
+      <!-- the hero search, docked: takes the nav's place once the big bar slides under the header -->
+      <form class="dock" id="dock-form" role="search" aria-label="Change dates and guests">
+        <button type="button" class="field-btn" id="dock-dates" aria-haspopup="dialog" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-calendar-blank"/></svg>
+          <span class="field-text"><span class="label">Dates</span><span class="value is-empty">Add dates</span></span>
+        </button>
+        <button type="button" class="field-btn" id="dock-guests" aria-haspopup="dialog" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>
+          <span class="field-text"><span class="label">Guests</span><span class="value">2 adults</span></span>
+        </button>
+        <button type="submit" class="btn">Check availability<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      </form>
       <div class="header-actions">
-        <a class="header-phone" href="tel:+18555938473" aria-label="Call reservations, 855 593 8473"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>855.593.8473</span></a>
+        <a class="icon-btn header-phone" href="tel:+18555938473" aria-label="Call reservations, 855 593 8473" title="855.593.8473"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
+        <a class="icon-btn header-email" href="mailto:info@thepreserveri.com" aria-label="Email The Preserve, info@thepreserveri.com" title="info@thepreserveri.com"><svg class="icon" aria-hidden="true"><use href="#i-envelope-simple"/></svg></a>
         <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="Dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></button>
       </div>
     </div>
+    <!-- the collection filter, docked: a slim row under the header once the tiles above the list scroll away -->
+    <div class="col-dock" id="col-dock"><div class="wrap col-dock-inner" role="group" aria-label="Filter by collection"></div></div>
   </header>
 
   <main id="main">
     <section class="hero" aria-labelledby="page-title">
-      <img class="hero-media" id="page-hero-img" alt="Aerial view of The Preserve's equestrian center inside miles of forest at sunrise"
-           src="https://assets.guesty.com/image/upload/c_limit,w_2000,q_auto,f_auto/v1794940463/production/5b8550ddc3aa49004448b06d/epvi9xrqpegofz5weuku.jpg"
-           srcset="https://assets.guesty.com/image/upload/c_limit,w_1200,q_auto,f_auto/v1794940463/production/5b8550ddc3aa49004448b06d/epvi9xrqpegofz5weuku.jpg 1200w, https://assets.guesty.com/image/upload/c_limit,w_2000,q_auto,f_auto/v1794940463/production/5b8550ddc3aa49004448b06d/epvi9xrqpegofz5weuku.jpg 2000w, https://assets.guesty.com/image/upload/c_limit,w_2000,q_auto,f_auto/v1794940463/production/5b8550ddc3aa49004448b06d/epvi9xrqpegofz5weuku.jpg 2000w"
-           sizes="100vw" fetchpriority="high" width="2000" height="1125">
+      <video class="hero-media" id="hero-film" muted loop playsinline preload="metadata" poster="assets/img/xp-hero-poster.webp" aria-hidden="true" tabindex="-1"><source src="assets/video/hero.mp4" type="video/mp4"></video>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <img class="hero-lockup" src="assets/img/crest-light.webp" alt="The Preserve" width="405" height="240">
           <p class="kicker">The finest sporting club in America</p>
-          <h1 class="hero-title" id="page-title">All stays</h1>
+          <h1 class="hero-title" id="page-title">Where every day ends by the fire</h1>
           <p class="hero-intro" id="page-intro"></p>
         </div>
         <form class="search stays-bar" id="stays-form" role="search" aria-label="Search stays">
@@ -58,7 +72,7 @@
             <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>
             <span class="field-text"><span class="label">Guests</span><span class="value">2 adults</span></span>
           </button>
-          <button type="submit" class="btn"><span id="bar-go">View stays</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          <button type="submit" class="btn">Check availability<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
         </form>
         <div class="hero-press">
           <p class="label">As featured in</p>
@@ -74,18 +88,19 @@
 
     <section class="section incl" aria-labelledby="incl-title">
       <div class="wrap">
-        <div class="incl-head" data-reveal>
-          <h2 id="incl-title">Included with every stay</h2>
-          <p>Yours from check-in, whichever home you book.</p>
+        <div class="incl-head">
+          <h2 id="incl-title" data-reveal data-reveal-index="0">Included with every stay</h2>
+          <p data-reveal data-reveal-index="1">Yours from check-in, whichever home you book.</p>
         </div>
-        <div id="incl-body" data-reveal></div>
+        <div id="incl-body"></div>
       </div>
     </section>
 
     <div class="wrap" id="stays-results">
+      <h2 class="results-title">Choose your home</h2>
       <div class="collections" id="collections" role="group" aria-label="Filter by collection"></div>
       <div class="results-summary">
-        <p class="results-text"><span id="results-count" aria-live="polite"></span><span>Prices include fees. Taxes are added at checkout.</span></p>
+        <p class="results-text"><span id="results-count" aria-live="polite"></span></p>
         <button type="button" class="sort-btn" id="bar-sort" aria-haspopup="dialog" aria-expanded="false"><span class="label">Sort</span><span id="sort-value">Recommended</span><svg class="icon" aria-hidden="true"><use href="#i-caret-down"/></svg></button>
       </div>
       <div id="results"></div>
@@ -110,6 +125,7 @@
 
   <script src="js/icons.js"></script>
   <script src="data/stays.js"></script>
+  <script src="data/rates.js"></script>
   <script src="js/booking.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/results.js"></script>

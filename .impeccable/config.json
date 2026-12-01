@@ -1,0 +1,125 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-11-30T19:11:30.033Z",
+        "reason": "Claude: flagged text is Trajan Pro 3 / Cinzel, an all-caps display face, on short labels, links and the footer brand name (short uppercase label exception); carried over from site/.impeccable/config.json"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-11-30T19:11:30.057Z",
+        "reason": "Claude: the only repeating gradient is --booked, the hatch that marks unavailable nights in the booking calendar (functional state, not decoration)"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "site/stay.html"
+        ],
+        "createdAt": "2026-11-30T19:11:30.073Z",
+        "reason": "Claude: flagged text is Trajan Pro 3 / Cinzel, an all-caps display face, on short labels, links and the footer brand name (short uppercase label exception); carried over from site/.impeccable/config.json"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "site/stay.html"
+        ],
+        "createdAt": "2026-11-30T19:11:30.095Z",
+        "reason": "Claude: the only repeating gradient is --booked, the hatch that marks unavailable nights in the booking calendar (functional state, not decoration)"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "site/stays.html"
+        ],
+        "createdAt": "2026-11-30T19:11:30.114Z",
+        "reason": "Claude: flagged text is Trajan Pro 3 / Cinzel, an all-caps display face, on short labels, links and the footer brand name (short uppercase label exception); carried over from site/.impeccable/config.json"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "site/stays.html"
+        ],
+        "createdAt": "2026-11-30T19:11:30.133Z",
+        "reason": "Claude: the only repeating gradient is --booked, the hatch that marks unavailable nights in the booking calendar (functional state, not decoration)"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "site/experiences.html"
+        ],
+        "createdAt": "2026-11-30T19:11:30.149Z",
+        "reason": "Claude: flagged text is Trajan Pro 3 / Cinzel, an all-caps display face, on short labels, links and the footer brand name (short uppercase label exception); carried over from site/.impeccable/config.json"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "site/experiences.html"
+        ],
+        "createdAt": "2026-11-30T19:11:30.167Z",
+        "reason": "Claude: the only repeating gradient is --booked, the hatch that marks unavailable nights in the booking calendar (functional state, not decoration)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-11-30T19:11:30.190Z",
+        "reason": "Claude: flagged review items are separated by 1px hairlines, not boxed; captures show 36px between each divider and its text; carried over from site/.impeccable/config.json"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/experiences.html"
+        ],
+        "createdAt": "2026-11-30T19:11:30.207Z",
+        "reason": "Claude: .plan has 64-128px padding-block via clamp(); captures at 1440 and 390 show text well inset; carried over from site/.impeccable/config.json"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/stays.html"
+        ],
+        "createdAt": "2026-11-30T19:52:17.983Z",
+        "reason": "Claude measured: the .incl band has clamp() padding-block; rendered inset between band edge and content is 106px top / 66px bottom at 1440 and 76px / 36px at 390, so the detector is not reading the clamp() padding"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "site/stays.html"
+        ],
+        "createdAt": "2026-12-01T05:19:59.084Z",
+        "reason": "Claude triage: the only match is .field-btn + .field-btn::before, a 1px neutral divider between the Dates and Guests segments of a fully bordered search bar (pre-existing in the hero search, reused by the docked bar), not a side accent stripe"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "site/checkout.html"
+        ],
+        "createdAt": "2026-12-01T13:43:27.857Z",
+        "reason": "Claude: flagged text is the footer brand name in Trajan Pro 3, an all-caps display face (short uppercase label exception); same footer and same ignore as index/stay/stays.html"
+      }
+    ]
+  }
+}

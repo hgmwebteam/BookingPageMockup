@@ -10,7 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://assets.guesty.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&amp;family=Cinzel:wght@400..600&amp;family=Jost:wght@400..600&amp;display=swap">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/dkg2spb.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400..600&amp;display=swap">
   <link rel="preload" as="image" fetchpriority="high"
         imagesrcset="https://assets.guesty.com/image/upload/c_limit,w_1200,q_auto,f_auto/v1794940463/production/5b8550ddc3aa49004448b06d/epvi9xrqpegofz5weuku.jpg 1200w, https://assets.guesty.com/image/upload/c_limit,w_2000,q_auto,f_auto/v1794940463/production/5b8550ddc3aa49004448b06d/epvi9xrqpegofz5weuku.jpg 2000w, https://assets.guesty.com/image/upload/c_limit,w_2000,q_auto,f_auto/v1794940463/production/5b8550ddc3aa49004448b06d/epvi9xrqpegofz5weuku.jpg 2000w"
         imagesizes="100vw">
@@ -19,7 +21,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <p class="proto-note">Design prototype. Rates and availability are illustrative. Photos and home details come from the live booking site.</p>
+  <p class="proto-note">Design prototype. Prices, photos and home details come from the live booking site (rates as of Nov 30, 2026).</p>
 
   <header class="site-header">
     <div class="wrap header-inner">
@@ -30,11 +32,12 @@
       <nav class="primary-nav" aria-label="Primary">
         <a href="stays.html">Stays</a>
         <a href="experiences.html">Experiences</a>
-        <a href="#estate">The estate</a>
       </nav>
       <div class="header-actions">
-        <a class="header-phone" href="tel:+18555938473" aria-label="Call reservations, 855 593 8473"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>855.593.8473</span></a>
+        <a class="icon-btn header-phone" href="tel:+18555938473" aria-label="Call reservations, 855 593 8473" title="855.593.8473"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
+        <a class="icon-btn header-email" href="mailto:info@thepreserveri.com" aria-label="Email The Preserve, info@thepreserveri.com" title="info@thepreserveri.com"><svg class="icon" aria-hidden="true"><use href="#i-envelope-simple"/></svg></a>
         <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="Dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></button>
         <a class="btn btn-primary btn-sm header-cta" href="#search">Check availability</a>
       </div>
     </div>
@@ -89,7 +92,7 @@
       <div class="wrap reel-head">
         <div class="ds-head" data-reveal>
           <h2 id="exp-title">Something unforgettable, every day</h2>
-          <p>Sporting clays, a Bentley on the trails, the Hilltop Spa and bourbon by the fire. Every experience is a short ride from your door.</p>
+          <p>A 150-yard indoor range, sporting clays, the Valmont Spa and dinner in the Maker's Mark Hobbit House. Every experience is a short ride from your door.</p>
           <a class="link-arrow" href="experiences.html">Explore experiences<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </div>
         <div class="reel-nav"></div>
@@ -101,30 +104,33 @@
     <section class="section voices" aria-labelledby="voices-title">
       <div class="wrap">
         <h2 class="voices-title" id="voices-title" data-reveal>What our guests remember</h2>
-        <figure class="voice-feature" data-reveal>
-          <blockquote><p>The accommodations were truly luxurious with everything from the Matouk linens to the Molton Brown bathroom products.</p></blockquote>
-          <figcaption><span class="voice-rate" role="img" aria-label="Rated 5 out of 5"><svg class="icon" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star-fill"/></svg></span><span class="voice-name">anthonythomasiii</span><span class="voice-src">Tripadvisor, December 2025</span></figcaption>
-        </figure>
-        <ul class="voices-row">
-          <li class="voice" data-reveal data-reveal-index="0">
-            <figure>
-              <blockquote><p>We stayed in a Low Country Tiny home which was absolutely adorable and the fit and finish was impeccable.</p></blockquote>
-              <figcaption><span class="voice-name">gracefulchase2</span><span class="voice-src">Tripadvisor, May 2026</span></figcaption>
-            </figure>
-          </li>
-          <li class="voice" data-reveal data-reveal-index="1">
-            <figure>
-              <blockquote><p>The staff is absolutely fantastic, the food was amazing, our lodge room was huge and the golf, fly fishing &amp; shooting was wonderful!</p></blockquote>
-              <figcaption><span class="voice-name">Trip.com guest</span><span class="voice-src">Trip.com, October 2025</span></figcaption>
-            </figure>
-          </li>
-          <li class="voice" data-reveal data-reveal-index="2">
-            <figure>
-              <blockquote><p>&hellip;beautiful three level townhouse. Horseback riding was great for my four year old daughter, so was the pool!</p></blockquote>
-              <figcaption><span class="voice-name">Trip.com guest</span><span class="voice-src">Trip.com, September 2025</span></figcaption>
-            </figure>
-          </li>
-        </ul>
+        <div class="voices-stage" data-reveal>
+          <figure class="voice-slide is-on" id="vs0" role="tabpanel" aria-labelledby="vt0">
+            <blockquote><p>The accommodations were truly luxurious with everything from the Matouk linens to the Molton Brown bathroom products.</p></blockquote>
+            <figcaption><span class="voice-rate" role="img" aria-label="Rated 5 out of 5"><svg class="icon" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star-fill"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star-fill"/></svg></span><span class="voice-name">anthonythomasiii</span><span class="voice-src">Tripadvisor, December 2025</span></figcaption>
+          </figure>
+          <figure class="voice-slide" id="vs1" role="tabpanel" aria-labelledby="vt1" inert>
+            <blockquote><p>We stayed in a Low Country Tiny home which was absolutely adorable and the fit and finish was impeccable.</p></blockquote>
+            <figcaption><span class="voice-name">gracefulchase2</span><span class="voice-src">Tripadvisor, May 2026</span></figcaption>
+          </figure>
+          <figure class="voice-slide" id="vs2" role="tabpanel" aria-labelledby="vt2" inert>
+            <blockquote><p>The staff is absolutely fantastic, the food was amazing, our lodge room was huge and the golf, fly fishing &amp; shooting was wonderful!</p></blockquote>
+            <figcaption><span class="voice-name">Trip.com guest</span><span class="voice-src">Trip.com, October 2025</span></figcaption>
+          </figure>
+          <figure class="voice-slide" id="vs3" role="tabpanel" aria-labelledby="vt3" inert>
+            <blockquote><p>&hellip;beautiful three level townhouse. Horseback riding was great for my four year old daughter, so was the pool!</p></blockquote>
+            <figcaption><span class="voice-name">Trip.com guest</span><span class="voice-src">Trip.com, September 2025</span></figcaption>
+          </figure>
+        </div>
+        <div class="voices-nav" data-reveal>
+          <div class="vn-tabs" role="tablist" aria-label="Guest reviews">
+          <button type="button" role="tab" id="vt0" aria-controls="vs0" aria-selected="true" tabindex="0"><span class="vn-bar"><span></span></span><span class="voice-name">anthonythomasiii</span><span class="voice-src">Tripadvisor</span></button>
+          <button type="button" role="tab" id="vt1" aria-controls="vs1" aria-selected="false" tabindex="-1"><span class="vn-bar"><span></span></span><span class="voice-name">gracefulchase2</span><span class="voice-src">Tripadvisor</span></button>
+          <button type="button" role="tab" id="vt2" aria-controls="vs2" aria-selected="false" tabindex="-1"><span class="vn-bar"><span></span></span><span class="voice-name">Trip.com guest</span><span class="voice-src">Trip.com</span></button>
+          <button type="button" role="tab" id="vt3" aria-controls="vs3" aria-selected="false" tabindex="-1"><span class="vn-bar"><span></span></span><span class="voice-name">Trip.com guest</span><span class="voice-src">Trip.com</span></button>
+          </div>
+          <button type="button" class="vn-pause" aria-label="Pause reviews"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+        </div>
         <div class="voices-foot" data-reveal>
           <img src="assets/img/tripadvisor-travellers-choice.webp" alt="Tripadvisor Travellers' Choice" width="150" height="152" loading="lazy">
           <p>In guests' own words, from their reviews on Tripadvisor and Trip.com.</p>
@@ -172,6 +178,7 @@
 
   <script src="js/icons.js"></script>
   <script src="data/stays.js"></script>
+  <script src="data/rates.js"></script>
   <script src="js/booking.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/home.js"></script>
